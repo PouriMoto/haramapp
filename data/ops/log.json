@@ -44,6 +44,42 @@
    "files": [
     "data/content.json"
    ]
+  },
+  {
+   "id": "mxwpzlyv4bjw",
+   "t": "2026-12-21T03:33:16.661Z",
+   "kind": "commit",
+   "title": "مداحی: برچسب‌زنی ۳ مورد",
+   "files": [
+    "data/madahi/meta.json"
+   ]
+  },
+  {
+   "id": "mxwq5cbmce6x",
+   "t": "2026-12-21T03:37:44.098Z",
+   "kind": "commit",
+   "title": "مداحان: تغییر نام",
+   "files": [
+    "data/madahi/artists.json"
+   ]
+  },
+  {
+   "id": "mxwtjw4onqlg",
+   "t": "2026-12-21T05:13:01.799Z",
+   "kind": "commit",
+   "title": "به‌روزرسانی محتوا از داشبورد",
+   "files": [
+    "data/content.json"
+   ]
+  },
+  {
+   "id": "mxwucnzztcmm",
+   "t": "2026-12-21T05:35:24.287Z",
+   "kind": "commit",
+   "title": "به‌روزرسانی محتوا از داشبورد",
+   "files": [
+    "data/content.json"
+   ]
   }
  ]
 }
