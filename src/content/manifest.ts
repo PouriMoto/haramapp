@@ -1,5 +1,5 @@
 import { ApiError } from '../data/errors'
-import type { Banner, Category, HeroVideo, Manifest, Music, OccasionDef, Prayer, VideoItem } from './types'
+import type { AudioChoice, Banner, Category, HeroVideo, HomeLink, LiveStream, Manifest, Music, OccasionDef, Prayer, VideoItem } from './types'
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const str = (v: unknown): v is string => typeof v === 'string' && v.length > 0
@@ -32,8 +32,14 @@ function item<T extends Prayer | Music>(v: unknown, pathKeys: string[]): T | nul
   for (const k of pathKeys) if (!str(v[k]) || !(k === 'src' ? audioOk(v[k]) : isSafeMediaPath(v[k]))) return null
   if (v.audio !== undefined && (!str(v.audio) || !audioOk(v.audio))) return null
   if (v.cover !== undefined && (!str(v.cover) || !(isAbsoluteUrl(v.cover) ? isHttpsUrl(v.cover) : isSafeMediaPath(v.cover)))) return null
+  const audios = Array.isArray(v.audios)
+    ? v.audios.flatMap((a): AudioChoice[] => (isObj(a) && str(a.id) && str(a.label) && str(a.src) && isAbsoluteUrl(a.src) && isHttpsUrl(a.src)
+      ? [{ id: a.id, label: a.label, ...(str(a.reciter) ? { reciter: a.reciter } : {}), ...(str(a.part) ? { part: a.part } : {}), src: a.src, ...(a.default === true ? { default: true } : {}) }]
+      : []))
+    : undefined
   return {
     ...v,
+    ...(audios ? { audios } : {}),
     order: typeof v.order === 'number' ? v.order : 9999,
     pinned: v.pinned === true,
     categories: Array.isArray(v.categories) ? v.categories.filter((c): c is string => typeof c === 'string') : [],
@@ -107,16 +113,44 @@ function parseOccasions(v: unknown): OccasionDef[] {
         hijri = { fromMonth: h.fromMonth, fromDay: h.fromDay, toMonth: h.toMonth, toDay: h.toDay }
       }
     }
+    let jalali: OccasionDef['jalali']
+    if (isObj(o.jalali)) {
+      const h = o.jalali
+      if (intIn(h.fromMonth, 1, 12) && intIn(h.fromDay, 1, 31) && intIn(h.toMonth, 1, 12) && intIn(h.toDay, 1, 31)) {
+        jalali = { fromMonth: h.fromMonth, fromDay: h.fromDay, toMonth: h.toMonth, toDay: h.toDay }
+      }
+    }
     const ranges = Array.isArray(o.ranges)
       ? o.ranges.filter((r): r is { from: string; to: string } => isObj(r) && str(r.from) && str(r.to) && /^\d{4}-\d{2}-\d{2}$/.test(r.from) && /^\d{4}-\d{2}-\d{2}$/.test(r.to))
       : []
-    if (!hijri && ranges.length === 0) continue
+    const special = o.special === 'chaharshanbe-suri' ? ('chaharshanbe-suri' as const) : undefined
+    if (!hijri && !jalali && ranges.length === 0 && !special) continue
     out.push({
       id: o.id, title: o.title, text: str(o.text) ? o.text : undefined, category: str(o.category) ? o.category : undefined,
-      ...(hijri ? { hijri } : {}), ...(ranges.length ? { ranges } : {}), priority: typeof o.priority === 'number' ? o.priority : 0,
+      ...(hijri ? { hijri } : {}), ...(jalali ? { jalali } : {}), ...(ranges.length ? { ranges } : {}), ...(special ? { special } : {}), priority: typeof o.priority === 'number' ? o.priority : 0,
     })
   }
   return out
+}
+
+const LINK_ICONS = ['quran', 'live', 'estekhareh', 'hafez'] as const
+function parseLinks(v: unknown): HomeLink[] {
+  if (!Array.isArray(v)) return []
+  return v.flatMap((l): HomeLink[] => {
+    if (!isObj(l) || !str(l.id) || !str(l.title) || !str(l.url) || !isHttpsUrl(l.url)) return []
+    const icon = LINK_ICONS.find((i) => i === l.icon) ?? 'link'
+    return [{
+      id: l.id, title: l.title, subtitle: str(l.subtitle) ? l.subtitle : undefined, url: l.url, icon,
+      fallbackUrl: str(l.fallbackUrl) && isHttpsUrl(l.fallbackUrl) ? l.fallbackUrl : undefined,
+      image: str(l.image) && isSafeMediaPath(l.image) ? l.image : undefined,
+      embed: l.embed === true ? true : undefined,
+    }]
+  })
+}
+
+function parseStreams(v: unknown): LiveStream[] {
+  if (!Array.isArray(v)) return []
+  return v.flatMap((x): LiveStream[] => (isObj(x) && str(x.id) && str(x.title) && str(x.hls) && isHttpsUrl(x.hls) ? [{ id: x.id, title: x.title, hls: x.hls }] : []))
 }
 
 /** ورودی بیرونی را اعتبارسنجی می‌کند؛ آیتم خراب حذف می‌شود، ساختار خراب خطا می‌دهد. */
@@ -132,6 +166,8 @@ export function parseManifest(raw: unknown): Manifest {
     occasions: parseOccasions(raw.occasions),
     hijriOffsetDays: intIn(raw.hijriOffsetDays, -2, 2) ? raw.hijriOffsetDays : 0,
     banners: parseBanners(raw.banners),
+    links: parseLinks(raw.links),
+    streams: parseStreams(raw.streams),
     prayers: raw.prayers.map((p) => item<Prayer>(p, ['text'])).filter((x): x is Prayer => x !== null),
     videos: parseVideos(raw.videos),
     music: raw.music.map((m) => item<Music>(m, ['src'])).filter((x): x is Music => x !== null),

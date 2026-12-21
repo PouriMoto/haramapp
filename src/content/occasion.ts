@@ -11,6 +11,16 @@ export function hijriParts(d: Date, offsetDays = 0): { m: number; d: number } | 
   } catch { return null }
 }
 
+/** ماه و روز شمسی (تقویم persian مرورگر؛ بدون وابستگی). */
+export function jalaliParts(d: Date): { m: number; d: number } | null {
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-persian', { month: 'numeric', day: 'numeric' }).formatToParts(d)
+    const m = Number(parts.find((p) => p.type === 'month')?.value)
+    const day = Number(parts.find((p) => p.type === 'day')?.value)
+    return Number.isFinite(m) && Number.isFinite(day) ? { m, d: day } : null
+  } catch { return null }
+}
+
 /** تاریخ محلی دستگاه به‌صورت YYYY-MM-DD (برای مقایسهٔ رشته‌ای با ranges) */
 export function isoLocalDay(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0')
@@ -24,12 +34,28 @@ function inHijri(h: { m: number; d: number }, r: NonNullable<OccasionDef['hijri'
   return from <= to ? key >= from && key <= to : key >= from || key <= to
 }
 
+/** چهارشنبه‌سوری: امروز سه‌شنبه یا چهارشنبه است و آن چهارشنبه «آخرین چهارشنبهٔ سال» است (هفتهٔ بعدش در فروردین). */
+export function isChaharshanbeSuri(now: Date): boolean {
+  const dow = now.getDay()
+  if (dow !== 2 && dow !== 3) return false
+  const wed = new Date(now)
+  wed.setDate(wed.getDate() + (dow === 2 ? 1 : 0))
+  const next = new Date(wed)
+  next.setDate(next.getDate() + 7)
+  return jalaliParts(wed)?.m === 12 && jalaliParts(next)?.m === 1
+}
+
 /** آیا مناسبت اکنون فعال است؟ اگر برای «سال میلادی جاری» ranges تعریف شده باشد فقط همان‌ها ملاک است (override سالانه). */
 export function isActive(o: OccasionDef, now: Date, offsetDays = 0): boolean {
   const today = isoLocalDay(now)
   const year = today.slice(0, 4)
   const yearRanges = (o.ranges ?? []).filter((r) => r.from.startsWith(year) || r.to.startsWith(year))
   if (yearRanges.length > 0) return yearRanges.some((r) => r.from <= today && today <= r.to)
+  if (o.special === 'chaharshanbe-suri' && isChaharshanbeSuri(now)) return true
+  if (o.jalali) {
+    const j = jalaliParts(now)
+    if (j && inHijri(j, o.jalali)) return true
+  }
   if (!o.hijri) return false
   const h = hijriParts(now, offsetDays)
   return h ? inHijri(h, o.hijri) : false

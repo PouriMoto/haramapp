@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto'
 import { readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import { audioMode, normalizeAudios } from './libraryCore.mjs'
 import { normalizeOccasions, normalizeTarget } from './occasionsCore.mjs'
 
 const ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/
@@ -76,10 +77,21 @@ export async function buildContent(dataDir, { now = new Date() } = {}) {
     if (!ID_RE.test(p.id ?? '')) { errors.push(`${where}: «id» لازم است (فقط حروف انگلیسی کوچک، عدد، - و _؛ مثلاً "tavassol")`); continue }
     if (!claim(where, `prayer:${p.id}`)) continue
     if (p.audio !== undefined && !linkOk(p.audio)) { badLink(where, 'audio'); continue }
+    // چند صوت: audios[{label,src,default?}] (اختیاری)؛ audio قدیمی = صوت پیش‌فرض
+    let audios = []
+    if (p.audios !== undefined) {
+      if (!Array.isArray(p.audios)) { errors.push(`${where}: «audios» باید فهرست باشد`); continue }
+      const bad = p.audios.filter((a) => !a || !a.src || !linkOk(a.src))
+      if (bad.length) { badLink(where, 'audios[].src'); continue }
+      audios = normalizeAudios(p.audios, hosts).audios
+    }
+    if (p.audio && !audios.some((a) => a.src === p.audio)) audios = normalizeAudios([{ label: 'صوت اصلی', src: p.audio, default: !audios.some((a) => a.default) }, ...audios], hosts).audios
+    if (p.libraryRef !== undefined && !ID_RE.test(String(p.libraryRef))) { errors.push(`${where}: «libraryRef» نامعتبر (مثلاً "mafatih273")`); continue }
+    const mode = audioMode(audios)
     const file = join(dataDir, 'prayers', `${p.id}.md`)
     const md = (await exists(file)) ? await readFile(file, 'utf8') : `# ${p.title}\n`
     texts[p.id] = md
-    prayers.push({ id: p.id, title: p.title, text: `prayers/${p.id}.md`, ...(p.audio ? { audio: p.audio } : {}), ...common(p, i), categories: cats(p, where) })
+    prayers.push({ id: p.id, title: p.title, text: `prayers/${p.id}.md`, ...(audios.length ? { audio: (audios.find((a) => a.default) ?? audios[0]).src, audios } : {}), ...(mode ? { audioMode: mode } : {}), ...(p.libraryRef ? { libraryRef: p.libraryRef } : {}), ...(p.libraryText === true ? { libraryText: true } : {}), ...common(p, i), categories: cats(p, where) })
   }
 
   // ----- نواها -----
@@ -162,11 +174,39 @@ export async function buildContent(dataDir, { now = new Date() } = {}) {
   }
   banners.sort((a, b) => b.weight - a.weight || a.id.localeCompare(b.id))
 
+  // ----- کارت‌های لینک صفحهٔ اصلی (فقط https؛ url خالی = هنوز آماده نیست و نمایش داده نمی‌شود) -----
+  // embed:true → داخل اپ در iframe باز می‌شود (/site/<id>)؛ fallbackUrl منبع دوم اگر اولی باز نشد؛ image = فایل داخل data/links/
+  const links = []
+  for (const [i, l] of list('links').entries()) {
+    const where = `links[${i}]`
+    if (!l || typeof l !== 'object' || typeof l.id !== 'string' || !/^[\w-]+$/.test(l.id)) { errors.push(`${where}: «id» لازم است (حروف انگلیسی، عدد و -)`); continue }
+    if (typeof l.title !== 'string' || !l.title.trim()) { errors.push(`${where}: «title» لازم است`); continue }
+    if (!l.url) { warnings.push(`${where} (${l.id}): هنوز url ندارد؛ نمایش داده نمی‌شود`); continue }
+    if (typeof l.url !== 'string' || !httpsOk(l.url)) { errors.push(`${where}: «url» باید لینک https باشد`); continue }
+    if (l.fallbackUrl && (typeof l.fallbackUrl !== 'string' || !httpsOk(l.fallbackUrl))) { errors.push(`${where}: «fallbackUrl» باید لینک https باشد`); continue }
+    let image
+    if (l.image) {
+      if (typeof l.image !== 'string' || !/^[\w.-]+$/.test(l.image) || !IMG_EXT.test(l.image) || !(await exists(join(dataDir, 'links', l.image)))) { errors.push(`${where}: تصویر پیدا نشد؛ فایل را در data/links/ بگذارید و فقط نامش را بنویسید (${l.image})`); continue }
+      image = `links/${l.image}`
+      copies.push({ from: join(dataDir, 'links', l.image), to: image })
+    }
+    links.push({ id: l.id, title: l.title.trim().slice(0, 60), ...(l.subtitle ? { subtitle: String(l.subtitle).slice(0, 100) } : {}), url: l.url, ...(l.fallbackUrl ? { fallbackUrl: l.fallbackUrl } : {}), icon: ['quran', 'live', 'estekhareh', 'hafez'].includes(l.icon) ? l.icon : 'link', ...(image ? { image } : {}), ...(l.embed === true ? { embed: true } : {}) })
+  }
+
+  // ----- پخش زنده (HLS .m3u8، https) -----
+  const streams = []
+  for (const [i, st] of list('streams').entries()) {
+    const where = `streams[${i}]`
+    if (!st || typeof st.id !== 'string' || !/^[\w-]+$/.test(st.id) || typeof st.title !== 'string' || !st.title.trim()) { errors.push(`${where}: id و title لازم است`); continue }
+    if (typeof st.hls !== 'string' || !httpsOk(st.hls)) { errors.push(`${where}: «hls» باید لینک https باشد`); continue }
+    streams.push({ id: st.id, title: st.title.trim().slice(0, 80), hls: st.hls })
+  }
+
   const byPriority = (a, b) => Number(b.pinned) - Number(a.pinned) || a.order - b.order || a.id.localeCompare(b.id)
   prayers.sort(byPriority); music.sort(byPriority); videos.sort(byPriority)
 
   return {
-    manifest: { version: 1, generatedAt: now.toISOString(), categories: [...categories].sort((a, b) => a.order - b.order), occasions: occ.list, hijriOffsetDays, banners, videos, prayers, music },
-    texts, copies, errors, warnings,
+    manifest: { version: 1, generatedAt: now.toISOString(), categories: [...categories].sort((a, b) => a.order - b.order), occasions: occ.list, hijriOffsetDays, banners, links, streams, videos, prayers, music },
+    texts, copies, errors, warnings, hosts,
   }
 }

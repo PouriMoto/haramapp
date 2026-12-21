@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { buildCsp } from './scripts/lib/csp.mjs'
 import { localAdminPlugin } from './scripts/lib/localAdmin.mjs'
 
 // فایل‌های public که در bundle نیستند ولی برای آفلاین/نصب لازم‌اند (فقط اگر وجود داشته باشند)
@@ -37,6 +38,9 @@ function serviceWorkerPlugin(): Plugin {
 // data/site.json: تنظیمات ساده‌ی مالک (آدرس Apps Script، دامنه، تعداد صفحهٔ اصلی)
 const site = JSON.parse(readFileSync('data/site.json', 'utf8')) as {
   appsScriptUrl?: string
+  apiUrl?: string
+  turnstileSiteKey?: string
+  csp?: boolean
   domain?: string
   homeLimit?: number
 }
@@ -51,6 +55,17 @@ function cnamePlugin(): Plugin {
     generateBundle() {
       if (domain) this.emitFile({ type: 'asset', fileName: 'CNAME', source: `${domain}\n` })
     },
+  }
+}
+
+/** با "csp": true در data/site.json، سیاست CSP به‌صورت meta در index.html (فقط build) گذاشته می‌شود. */
+function cspPlugin(): Plugin {
+  return {
+    name: 'haram-csp',
+    apply: 'build',
+    transformIndexHtml: () => (site.csp === true
+      ? [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: buildCsp(site) }, injectTo: 'head-prepend' as const }]
+      : []),
   }
 }
 
@@ -75,7 +90,7 @@ const base = resolveBase(process.env, domain)
 
 export default defineConfig({
   base,
-  plugins: [react(), serviceWorkerPlugin(), cnamePlugin(), localAdminPlugin()],
+  plugins: [react(), serviceWorkerPlugin(), cnamePlugin(), cspPlugin(), localAdminPlugin()],
   // با هر build عوض می‌شود؛ کش ذخیره‌شدهٔ نسخهٔ قبل را بی‌اعتبار می‌کند (ساختار داده ممکن است عوض شده باشد)
   define: {
     __BUILD_ID__: JSON.stringify(Date.now().toString(36)),

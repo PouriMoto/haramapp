@@ -1,0 +1,31 @@
+{
+  "books": [
+    {
+      "id": "mafatih",
+      "title": "مفاتیح الجنان",
+      "subtitle": "ادعیه، زیارات و اعمال؛ ترجمهٔ حسین انصاریان",
+      "color": "teal",
+      "icon": "book",
+      "order": 1,
+      "cover": "library/covers/mafatih.webp"
+    },
+    {
+      "id": "sahifa",
+      "title": "صحیفهٔ سجادیه",
+      "subtitle": "۵۴ دعای امام سجاد (ع)",
+      "color": "gold",
+      "icon": "heart",
+      "order": 2,
+      "cover": "library/covers/sahifa.webp"
+    },
+    {
+      "id": "nahj",
+      "title": "نهج‌البلاغه",
+      "subtitle": "خطبه‌ها و نامه‌های امام علی (ع)",
+      "color": "indigo",
+      "icon": "scroll",
+      "order": 3,
+      "cover": "library/covers/nahj.webp"
+    }
+  ]
+}

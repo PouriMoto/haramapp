@@ -39,7 +39,7 @@ export const KINDS: Record<Kind, KindDef> = {
       { key: 'id', label: 'شناسه (انگلیسی)', type: 'text', required: true, ltr: true, createOnly: true, hint: 'مثلاً tavassol؛ بعد از ساخت تغییر نمی‌کند' },
       { key: 'audio', label: 'لینک صوت (اختیاری)', type: 'url', ltr: true, hint: 'فقط سایت‌های مجاز (تب تنظیمات)' },
       { key: 'categories', label: 'دسته‌ها', type: 'cats' },
-      { key: 'pinned', label: 'همیشه اول نمایش داده شود', type: 'bool' },
+      { key: 'pinned', label: '⭐ برگزیده (اول فهرست و ردیف صفحهٔ اصلی)', type: 'bool' },
     ],
     titleOf: (it) => s(it.title), subtitleOf: (it) => (Array.isArray(it.categories) ? (it.categories as string[]).join('، ') : ''),
     newItem: () => ({ id: genId('prayer'), title: '' }),
@@ -130,15 +130,31 @@ export const KINDS: Record<Kind, KindDef> = {
       { key: 'hijri.fromDay', label: 'قمری: از روز', type: 'number' },
       { key: 'hijri.toMonth', label: 'قمری: تا ماه (خالی = همان ماه شروع)', type: 'number' },
       { key: 'hijri.toDay', label: 'قمری: تا روز', type: 'number' },
+      { key: 'jalali.fromMonth', label: 'شمسی (هر سال): از ماه (فروردین=۱ … اسفند=۱۲)', type: 'number' },
+      { key: 'jalali.fromDay', label: 'شمسی: از روز', type: 'number' },
+      { key: 'jalali.toMonth', label: 'شمسی: تا ماه (خالی = همان ماه شروع)', type: 'number' },
+      { key: 'jalali.toDay', label: 'شمسی: تا روز', type: 'number' },
+      { key: 'special', label: 'قاعدهٔ ویژه (بدون تاریخ ثابت)', type: 'select', options: [{ v: '', l: 'ندارد' }, { v: 'chaharshanbe-suri', l: 'چهارشنبه‌سوری (سه‌شنبه و چهارشنبهٔ آخر سال)' }] },
       { key: 'ranges', label: 'تاریخ میلادیِ همین سال (اختیاری؛ جایگزین قاعدهٔ قمری همان سال)', type: 'ranges', hint: 'هر خط: 2026-12-01 تا 2026-12-10 (از تقویم رسمی)' },
       { key: 'priority', label: 'اولویت (عدد بزرگ‌تر بالاتر)', type: 'number' },
       { key: 'enabled', label: 'فعال', type: 'bool' },
     ],
     titleOf: (it) => s(it.title), subtitleOf: (it) => {
       const h = it.hijri as Record<string, number> | undefined
-      return [h ? `قمری ${h.fromMonth}/${h.fromDay} تا ${h.toMonth ?? h.fromMonth}/${h.toDay}` : '', Array.isArray(it.ranges) && it.ranges.length ? 'بازهٔ میلادی' : ''].filter(Boolean).join(' · ')
+      const j = it.jalali as Record<string, number> | undefined
+      return [h ? `قمری ${h.fromMonth}/${h.fromDay} تا ${h.toMonth ?? h.fromMonth}/${h.toDay}` : '', j ? `شمسی ${j.fromMonth}/${j.fromDay} تا ${j.toMonth ?? j.fromMonth}/${j.toDay ?? j.fromDay}` : '', Array.isArray(it.ranges) && it.ranges.length ? 'بازهٔ میلادی' : ''].filter(Boolean).join(' · ')
     },
     newItem: () => ({ id: genId('occ'), title: '', enabled: true, priority: 10 }),
+  },
+  streams: {
+    kind: 'streams', label: 'پخش زنده', file: 'content', listKey: 'streams',
+    fields: [
+      { key: 'title', label: 'عنوان شبکه/پخش', type: 'text', required: true },
+      { key: 'id', label: 'شناسه (انگلیسی)', type: 'text', required: true, ltr: true, createOnly: true, hint: 'مثلاً haram-live' },
+      { key: 'hls', label: 'لینک پخش (HLS؛ پایان .m3u8، https)', type: 'url', required: true, ltr: true, hint: 'باید CORS مجاز باشد وگرنه فقط «لینک مستقیم» کار می‌کند' },
+    ],
+    titleOf: (it) => s(it.title), subtitleOf: (it) => s(it.hls).replace(/^https:\/\//, '').slice(0, 50),
+    newItem: () => ({ id: genId('live'), title: '', hls: '' }),
   },
   categories: {
     kind: 'categories', label: 'دسته‌ها', file: 'content', listKey: 'categories',
@@ -152,4 +168,4 @@ export const KINDS: Record<Kind, KindDef> = {
   },
 }
 
-export const KIND_ORDER: Kind[] = ['prayers', 'music', 'videos', 'banners', 'causes', 'occasions', 'categories']
+export const KIND_ORDER: Kind[] = ['prayers', 'music', 'videos', 'banners', 'causes', 'occasions', 'streams', 'categories']

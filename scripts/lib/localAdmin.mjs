@@ -3,7 +3,7 @@
 // اعتبارسنجی می‌شود، سپس git add/commit/push (فقط همان فایل‌ها). در build/production این کد هرگز اجرا نمی‌شود.
 import { execFile } from 'node:child_process'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve, sep } from 'node:path'
+import { dirname, resolve, sep } from 'node:path'
 import { promisify } from 'node:util'
 
 const run = promisify(execFile)

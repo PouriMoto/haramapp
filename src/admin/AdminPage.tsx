@@ -4,6 +4,7 @@ import { env } from '../config/env'
 import { Dashboard } from './Dashboard'
 import { createGithub, type AdminBackend } from './github'
 import { createLocalBackend } from './local'
+import { loginUrl, probeWorker, workerFetch } from './workerAdmin'
 import { clearVault, decryptToken, encryptToken, loadVault, saveVault, type VaultMeta } from './vault'
 
 const IDLE_MS = 15 * 60 * 1000
@@ -22,6 +23,17 @@ export function AdminPage() {
     void createLocalBackend().then((b) => { if (on) setLocal(b) })
     return () => { on = false }
   }, [])
+
+  // ورود امن با Cloudflare Access (فقط وقتی apiUrl به Worker اشاره کند و در حالت dev نباشیم)
+  const base = env.isDev ? '' : env.workerBase
+  const [wk, setWk] = useState<'checking' | 'on' | 'off'>(base ? 'checking' : 'off')
+  useEffect(() => {
+    if (!base) return
+    let on = true
+    void probeWorker(base).then((r) => { if (on) setWk(r ? 'on' : 'off') })
+    return () => { on = false }
+  }, [base])
+  const ghWorker = useMemo(() => (wk === 'on' ? createGithub(DEFAULT_META, '', workerFetch(base)) : null), [wk, base])
 
   // صفحهٔ مدیریت نباید ایندکس شود
   useEffect(() => {
@@ -93,8 +105,18 @@ export function AdminPage() {
   if (local === 'checking') return <main className="adm" dir="rtl"><p className="adm-note" role="status">در حال اتصال به سرور محلی…</p></main>
   if (local) return <main className="adm" dir="rtl"><Dashboard gh={local} /></main>
 
+  if (wk === 'checking') return <main className="adm" dir="rtl"><p className="adm-note" role="status">در حال بررسی ورود امن…</p></main>
+  if (wk === 'on' && ghWorker) return <main className="adm" dir="rtl"><Dashboard gh={ghWorker} workerBase={base} /></main>
+
   return (
     <main className="adm" dir="rtl">
+      {base && (
+        <section className="adm-card adm-form">
+          <h1>ورود امن</h1>
+          <p className="muted">ورود با Cloudflare Access (ایمیل مجاز)؛ بدون نیاز به توکن روی این دستگاه.</p>
+          <a className="btn" href={loginUrl(base, window.location.href)}>ورود با Cloudflare Access</a>
+        </section>
+      )}
       {!vault && (
         <form className="adm-card adm-form" onSubmit={(e) => void setup(e)} autoComplete="off">
           <h1>راه‌اندازی داشبورد مدیر</h1>

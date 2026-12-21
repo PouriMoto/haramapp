@@ -36,3 +36,92 @@
 .adm-image { display: flex; align-items: center; gap: 10px; }
 .adm-image__preview { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; background: #eee; }
 .adm-link { background: none; border: 0; color: var(--primary-dark); text-decoration: underline; padding: 4px; }
+
+/* تب مداحی: برچسب‌زنی سریع */
+.mdh { display: flex; flex-direction: column; gap: 12px; }
+.mdh__filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.mdh__card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+.mdh__head { display: flex; gap: 10px; align-items: center; }
+.mdh__head img { border-radius: 10px; object-fit: cover; }
+.mdh__head div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mdh__head small { color: var(--text-muted); }
+.mdh__audio { width: 100%; }
+.mdh__auto { font-size: .82rem; display: flex; gap: 6px; align-items: center; }
+.mdh__cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.mdh__cats .chip { min-height: 44px; }
+.mdh__cats .chip--on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.mdh__act { display: flex; gap: 8px; flex-wrap: wrap; }
+.mdh__act .btn { min-height: 48px; }
+.mdh__bar { position: sticky; bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--primary-light); box-shadow: 0 6px 20px rgba(0,0,0,.14); }
+.mdh__auto input { width: auto; }
+.mdh__sug { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--gold-soft); color: var(--gold-ink); font-size: .84rem; }
+.mdh__cats .chip--sug { outline: 2px dashed var(--gold); outline-offset: 2px; }
+
+/* ===== بازطراحی استودیو (v0.10.8): هم‌رنگ اپ، خوانا، لمس ≥۴۴px، تم شب =====
+   فقط ظاهر؛ منطق github.ts/commit دست نخورده. */
+.adm { --a-bg: var(--bg); --a-card: var(--surface); --a-line: #e4e9ea; --a-focus: color-mix(in srgb, var(--primary-light) 40%, transparent); background: var(--a-bg); line-height: 1.8; }
+:root[data-theme='dark'] .adm { --a-line: #2c3b3e; }
+.adm h1 { font-size: 1.25rem; color: var(--primary-dark); display: flex; align-items: baseline; gap: 6px; }
+:root[data-theme='dark'] .adm h1 { color: var(--primary-light); }
+.adm input, .adm textarea, .adm select { border: 1.5px solid var(--a-line); border-radius: 12px; min-height: 46px; background: var(--a-card); color: var(--text); transition: border-color .15s, box-shadow .15s; }
+.adm input:focus, .adm textarea:focus, .adm select:focus { outline: 0; border-color: var(--primary); box-shadow: 0 0 0 3px var(--a-focus); }
+.adm input[type='radio'], .adm input[type='checkbox'] { min-height: 0; width: 20px; height: 20px; accent-color: var(--primary); }
+.adm-field label { color: var(--text); font-size: .88rem; }
+.adm-field small, .adm .muted { color: var(--text-muted); }
+.adm-top { padding: 4px 0 10px; border-bottom: 1px solid var(--a-line); margin-bottom: 10px; }
+.adm-tabs { gap: 8px; padding: 8px 2px 10px; scrollbar-width: none; mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+.adm-tab { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--a-line); background: var(--a-card); color: var(--text); font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.adm-tab small { background: color-mix(in srgb, currentColor 14%, transparent); border-radius: 10px; padding: 0 7px; font-size: .72rem; }
+.adm-tab--on { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: var(--shadow-2); }
+.adm-item { border: 1px solid var(--a-line); box-shadow: none; background: var(--a-card); padding: 12px 14px; }
+.adm-item__text strong { font-size: .98rem; line-height: 1.7; }
+.adm-item__btns button { min-height: 44px; min-width: 64px; border: 1.5px solid var(--a-line); background: var(--a-card); color: var(--text); font: inherit; font-weight: 700; border-radius: 12px; }
+.adm-item__btns button:not(:disabled):active { background: var(--gold-soft); }
+.adm-danger { color: #b3261e !important; border-color: color-mix(in srgb, #b3261e 35%, var(--a-line)) !important; }
+.adm-badge { background: var(--gold-soft); color: var(--gold-ink); }
+.adm-bar input[type='search'] { flex: 1; }
+.adm .btn { min-height: 46px; border-radius: 12px; }
+.adm .btn--outline { background: transparent; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+:root[data-theme='dark'] .adm .btn--outline { color: var(--primary-light); }
+.adm-card { border: 1px solid var(--a-line); box-shadow: var(--shadow-1); background: var(--a-card); }
+.adm-note { color: var(--text-muted); background: var(--a-card); border: 1px dashed var(--a-line); border-radius: 14px; margin: 12px 0; padding: 18px; }
+.field-err { color: #b3261e; font-weight: 600; }
+.adm-publish { border-top: 3px solid var(--gold); box-shadow: 0 -8px 24px rgba(0,0,0,.14); background: var(--a-card); }
+.adm-publish p strong { color: var(--gold-ink); }
+.adm-publish__row .btn { min-width: 96px; }
+.mdh__card { border: 1px solid var(--a-line); background: var(--a-card); box-shadow: var(--shadow-1); }
+.mdh__cats .chip { min-height: 44px; border: 1.5px solid var(--a-line); color: var(--text); background: var(--a-card); font: inherit; }
+.mdh__bar { border: 1.5px solid var(--primary); background: var(--a-card); }
+.adm-account { border: 1px solid var(--a-line); background: color-mix(in srgb, var(--a-bg) 60%, var(--a-card)); }
+.lib-ed .adm-item { flex-direction: row; align-items: center; justify-content: space-between; }
+.lib-ed textarea { line-height: 2; font-size: .95rem; }
+/* دستهٔ انتخاب‌شده باید رنگی و واضح باشد (override قبلی آن را خنثی کرده بود) */
+.adm .mdh__cats .chip--on, .adm .chip--on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 800; box-shadow: var(--shadow-1); }
+.adm .mdh__cats .chip--on::before { content: '✓ '; }
+.adm .mdh__cats .chip--sug.chip--on { background: color-mix(in srgb, var(--gold) 80%, #fff); border-color: var(--gold); color: #3b2f00; }
+
+/* ===== تب «گزارش» (چک‌لیست + لاگ) ===== */
+.ops__top { display: grid; gap: 6px; margin-bottom: 10px; }
+.ops__prog { height: 10px; border-radius: 6px; background: var(--a-line); overflow: hidden; }
+.ops__prog i { display: block; height: 100%; background: var(--primary); transition: width .3s; }
+.ops__group { margin: 14px 0; }
+.ops__group h3 { margin: 0 0 6px; font-size: 1rem; color: var(--primary-dark); }
+:root[data-theme='dark'] .ops__group h3 { color: var(--primary-light); }
+.ops__step { border: 1px solid var(--a-line); border-radius: 14px; background: var(--a-card); margin-bottom: 8px; overflow: hidden; }
+.ops__step--ok { border-color: color-mix(in srgb, #1b8a4b 55%, var(--a-line)); }
+.ops__step--fail { border-color: color-mix(in srgb, #b3261e 55%, var(--a-line)); }
+.ops__head { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 8px 12px; background: transparent; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.ops__dot { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--a-line); font-weight: 800; }
+.ops__step--ok .ops__dot { background: #1b8a4b; border-color: #1b8a4b; color: #fff; }
+.ops__step--fail .ops__dot { background: #b3261e; border-color: #b3261e; color: #fff; }
+.ops__t { display: flex; flex-direction: column; min-width: 0; }
+.ops__t small { color: var(--text-muted); overflow-wrap: anywhere; }
+.ops__body { padding: 0 14px 12px; display: grid; gap: 8px; }
+.ops__body ol { margin: 0; padding-inline-start: 20px; line-height: 2; }
+.ops__cmd { display: flex; gap: 8px; align-items: center; background: #0f1d20; color: #d7f3f0; border-radius: 10px; padding: 6px 10px; }
+.ops__cmd code { flex: 1; overflow-x: auto; white-space: nowrap; }
+.ops__cmd button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 0; background: var(--gold); color: #3b2f00; font: inherit; font-weight: 800; cursor: pointer; }
+.ops__day h4 { margin: 12px 0 4px; color: var(--gold-ink); }
+.ops__day ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .9rem; }
+.ops__day time { color: var(--text-muted); font-size: .78rem; margin-inline-end: 4px; }
+.ops__file { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }

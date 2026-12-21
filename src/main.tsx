@@ -3,17 +3,22 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/layout.css'
 import './styles/features.css'
+import './styles/rails.css'
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
 import { env } from './config/env'
-import { applyTheme } from './lib/theme'
+import { initOffline } from './lib/offline'
+import { applySettings } from './lib/settings'
 import { initInstall } from './pwa/install'
 import { prefetchPrayerPage } from './pwa/prefetch'
 import { registerServiceWorker } from './pwa/register'
 
-applyTheme()
+applySettings()
+// iOS Safari مقدار user-scalable=no را نادیده می‌گیرد؛ حرکت pinch را خودمان می‌بندیم
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault())
+void initOffline()
 initInstall()
 
 // اتصال زودهنگام به هاست رسانه (DNS+TLS) تا manifest و اولین پخش سریع‌تر شروع شود

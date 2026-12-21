@@ -63,7 +63,7 @@ describe('model: مناسبت و هدف بنر (همان هستهٔ build)', () 
       videos: [{ title: 'v', aparat: 'ckn3o4e', categories: ['zzz'] }],
       banners: [{ id: 'b1', title: 't', target: { type: 'cause', id: 'nope' } }],
     }, { causeIds: ['c1'] }).join('|')
-    expect(e).toContain('حداقل یک بازهٔ قمری یا میلادی')
+    expect(e).toContain('حداقل یک بازهٔ قمری، شمسی یا میلادی')
     expect(e).toContain('-۲ و ۲')
     expect(e).toContain('دستهٔ ناشناخته (zzz)')
     expect(e).toContain('کارت همیاریِ هدف پیدا نشد (nope)')

@@ -9,9 +9,10 @@ export function Toaster() {
   return (
     <div className="toaster" role="status" aria-live="polite">
       {t && (
-        <div key={t.id} className={`toast toast--${t.kind}`}>
+        <div key={t.id} className={`toast toast--${t.kind}${t.action ? ' toast--act' : ''}`}>
           <Icon size={18} aria-hidden />
           <span>{t.text}</span>
+          {t.action && <button type="button" className="toast__act" onClick={t.action.run}>{t.action.label}</button>}
         </div>
       )}
     </div>

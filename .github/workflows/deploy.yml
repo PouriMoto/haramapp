@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       - name: آدرس Apps Script در data/site.json پر شده؟
         run: |
-          node -e "const s=require('./data/site.json'); if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(s.appsScriptUrl||'')){console.error('::error::data/site.json → appsScriptUrl خالی یا نادرست است (باید با https://script.google.com/ شروع و به /exec ختم شود)');process.exit(1)}"
+          node -e "const s=require('./data/site.json'); if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(s.appsScriptUrl||'')){console.error('::error::data/site.json → appsScriptUrl خالی یا نادرست است (باید با https://script.google.com/ شروع و به /exec ختم شود)');process.exit(1)}; if(s.apiUrl&&!/^https:\/\/[^/]+\/api$/.test(s.apiUrl)){console.error('::error::data/site.json → apiUrl باید مثل https://api.haramapp.ir/api باشد');process.exit(1)}"
       - run: npm run lint
       - run: npm test
       - run: npm run build   # محتوای data/ را هم می‌سازد؛ مسیر پایه (base) و CNAME خودکار از data/site.json (vite.config.ts → resolveBase)

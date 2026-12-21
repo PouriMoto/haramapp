@@ -1,22 +1,28 @@
-import { toast } from '../components/toast'
 import { env } from '../config/env'
-import { copyText } from './copy'
+
+/** وقتی Web Share در دسترس نیست (دسکتاپ/مرورگر قدیمی) به‌جای «فقط کپی»، برگهٔ اشتراک (واتس‌اپ/تلگرام/پیامک/کپی) باز می‌شود. */
+export interface ShareRequest { title: string; text: string; url: string }
+let pending: ShareRequest | null = null
+const subs = new Set<() => void>()
+export const subscribeShare = (cb: () => void) => { subs.add(cb); return () => { subs.delete(cb) } }
+export const getShareRequest = () => pending
+export function requestShareSheet(r: ShareRequest | null) { pending = r; subs.forEach((f) => f()) }
 
 /** آدرس کامل یک صفحهٔ اپ؛ path با «/» شروع می‌شود. */
 export function pageUrl(path = '/'): string {
   return location.origin + env.basePath.replace(/\/$/, '') + path
 }
 
-/** اشتراک‌گذاری پیوند اپ؛ اگر Web Share نبود، کپی + toast. path با «/» شروع می‌شود. */
+/** اشتراک‌گذاری پیوند اپ: پنجرهٔ بومی گوشی؛ اگر نبود برگهٔ اشتراک. path با «/» شروع می‌شود. */
 export async function shareLink(title: string, path = '/') {
   const url = pageUrl(path)
+  const text = `${title}\n${url}`
   try {
-    if (navigator.share) { await navigator.share({ title, url }); return }
+    if (navigator.share) { await navigator.share({ title, text: title, url }); return }
   } catch (e) {
     if ((e as DOMException).name === 'AbortError') return
   }
-  const ok = await copyText(url)
-  toast(ok ? 'پیوند کپی شد' : 'کپی انجام نشد', ok ? 'ok' : 'warn')
+  requestShareSheet({ title, text, url })
 }
 
 /**

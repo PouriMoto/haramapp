@@ -1,39 +1,50 @@
-import { useCallback, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { env } from '../config/env'
 import { createModeration, type PendingMessage } from './moderation'
 
 const dateFmt = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeStyle: 'short' })
 
 /** صفحهٔ تأیید درد و دل‌ها. توکن مدیر Apps Script فقط در حافظه می‌ماند. */
-export function MessagesTab() {
+export function MessagesTab({ workerBase }: { workerBase?: string }) {
   const [token, setToken] = useState('')
   const [items, setItems] = useState<PendingMessage[] | null>(null)
   const [total, setTotal] = useState(0)
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
 
-  const load = useCallback(async (tk: string) => {
+  // حالت Worker (Cloudflare Access): بدون توکن؛ وگرنه مستقیم با ADMIN_TOKEN (فقط تا قبل از فعال‌کردن PROXY_KEY)
+  const mod = useMemo(
+    () => (workerBase ? createModeration(`${workerBase}/admin-api/apps`, '', undefined, { worker: true }) : createModeration(env.appsScriptUrl, token.trim())),
+    [workerBase, token],
+  )
+
+  const load = useCallback(async () => {
     setBusy('*'); setErr('')
     try {
-      const r = await createModeration(env.appsScriptUrl, tk).list()
+      const r = await mod.list()
       setItems(r.items); setTotal(r.total)
     } catch (e) {
       setItems(null)
       setErr(e instanceof Error ? e.message : 'دریافت انجام نشد')
     } finally { setBusy('') }
-  }, [])
+  }, [mod])
 
-  const enter = (e: FormEvent) => { e.preventDefault(); if (token.trim()) void load(token.trim()) }
+  useEffect(() => { if (workerBase) void load() }, [workerBase, load])
+
+  const enter = (e: FormEvent) => { e.preventDefault(); if (token.trim()) void load() }
 
   const decide = async (m: PendingMessage, how: 'approve' | 'reject') => {
     setBusy(m.id); setErr('')
     try {
-      const mod = createModeration(env.appsScriptUrl, token.trim())
       await (how === 'approve' ? mod.approve(m.id) : mod.reject(m.id))
       setItems((l) => (l ?? []).filter((x) => x.id !== m.id))
       setTotal((n) => Math.max(0, n - 1))
     } catch (x) { setErr(x instanceof Error ? x.message : 'انجام نشد') }
     finally { setBusy('') }
+  }
+
+  if (items === null && workerBase) {
+    return err ? <p className="field-err" role="alert">{err} <button type="button" className="link-btn" onClick={() => void load()}>تلاش دوباره</button></p> : <p className="muted" role="status">در حال دریافت…</p>
   }
 
   if (items === null) {
@@ -54,7 +65,7 @@ export function MessagesTab() {
     <section>
       <div className="adm-bar">
         <strong>{total.toLocaleString('fa-IR')} پیام منتظر تأیید</strong>
-        <button type="button" className="btn btn--outline" disabled={busy !== ''} onClick={() => void load(token.trim())}>تازه‌سازی</button>
+        <button type="button" className="btn btn--outline" disabled={busy !== ''} onClick={() => void load()}>تازه‌سازی</button>
       </div>
       {err && <p className="field-err" role="alert">{err}</p>}
       <ul className="adm-list">

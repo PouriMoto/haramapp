@@ -1,7 +1,7 @@
 {
   "name": "haram-app",
   "private": true,
-  "version": "0.9.0",
+  "version": "0.10.9",
   "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Haram Eshgh — Persian static web app (prayers, spiritual music, messages, charity cards)",
   "engines": {
@@ -9,7 +9,7 @@
   },
   "type": "module",
   "scripts": {
-    "predev": "node scripts/build-content.mjs",
+    "predev": "node scripts/sync-content.mjs",
     "dev": "vite",
     "prebuild": "node scripts/build-content.mjs",
     "build": "tsc -b && vite build",
@@ -19,11 +19,17 @@
     "test": "vitest run",
     "content": "node scripts/build-content.mjs",
     "content:check": "node scripts/build-content.mjs --check",
-    "causes:push": "node --env-file-if-exists=.env.local scripts/push-causes.mjs"
+    "causes:push": "node --env-file-if-exists=.env.local scripts/push-causes.mjs",
+    "content:sync": "node scripts/sync-content.mjs",
+    "content:fa": "node scripts/fa-artists.mjs",
+    "ops:verify": "node scripts/ops-run.mjs verify",
+    "ops:note": "node scripts/ops-run.mjs note"
   },
   "dependencies": {
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.1",
     "@fontsource-variable/vazirmatn": "^5.3.0",
     "@tanstack/react-query": "^5.105.0",
+    "hls.js": "^1.7.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
@@ -34,6 +40,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "fake-indexeddb": "^6.2.9",
     "oxlint": "^1.89.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.5",

@@ -251,4 +251,35 @@ describe('Code.gs', () => {
       expect(e.p({ action: 'adminMessages', adminToken: 'adm' }).code).toBe('rate_limited')
     })
   })
+
+  describe('PROXY_KEY و هش IP', () => {
+    it('PROXY_KEY تنظیم‌نشده = رفتار قدیمی', () => {
+      expect(e.g({ action: 'stats' }).ok).toBe(true)
+    })
+    it('با PROXY_KEY: GET و POST بدون کلید رد، با کلید مجاز', () => {
+      const k = makeEnv({ PROXY_KEY: 'pk', ADMIN_TOKEN: 'adm', PAYMENT_SHARED_SECRET: 's3', AUTO_APPROVE: 'true' })
+      expect(k.g({ action: 'stats' }).error).toBe('مجاز نیست')
+      expect(k.g({ action: 'stats', k: 'bad' }).ok).toBe(false)
+      expect(k.g({ action: 'stats', k: 'pk' }).ok).toBe(true)
+      expect(k.p({ action: 'postMessage', clientId: CID, message: 'سلام آقا' }).ok).toBe(false)
+      expect(k.p({ action: 'postMessage', clientId: CID, message: 'سلام آقا', proxyKey: 'bad' }).ok).toBe(false)
+      expect(k.p({ action: 'postMessage', clientId: CID, message: 'سلام آقا', proxyKey: 'pk' }).ok).toBe(true)
+      expect(k.p({ action: 'addCause', adminToken: 'adm', title: 'x' }).ok).toBe(false) // حتی با ADMIN_TOKEN بدون کلید Worker نمی‌شود
+      expect(k.p({ action: 'adminMessages', adminToken: 'adm' }).ok).toBe(false)
+      expect(k.p({ action: 'adminMessages', adminToken: 'adm', proxyKey: 'pk' }).ok).toBe(true)
+    })
+    it('confirmPayment از PROXY_KEY معاف است (راز خودش را دارد)', () => {
+      const k = makeEnv({ PROXY_KEY: 'pk', PAYMENT_SHARED_SECRET: 's3' })
+      const r = k.p({ action: 'confirmPayment', secret: 's3', paymentId: 'nope', status: 'paid' })
+      expect(r.code).toBe('not_found') // از بررسی کلید گذشته و به منطق پرداخت رسیده
+      expect(k.p({ action: 'confirmPayment', secret: 'wrong', paymentId: 'nope' }).error).toBe('مجاز نیست')
+    })
+    it('سقف هش IP: با clientId تصادفی هم بعد از ۳۰ پیام رد می‌شود؛ IP دیگر آزاد است', () => {
+      const ip = 'a'.repeat(32)
+      for (let i = 0; i < 30; i++) expect(e.p({ action: 'postMessage', clientId: `client-${String(i).padStart(4, '0')}-zz`, message: 'سلام آقا', ipHash: ip }).ok, String(i)).toBe(true)
+      expect(e.p({ action: 'postMessage', clientId: 'client-9999-zz', message: 'سلام آقا', ipHash: ip }).code).toBe('rate_limited')
+      expect(e.p({ action: 'postMessage', clientId: 'client-9998-zz', message: 'سلام آقا', ipHash: 'b'.repeat(32) }).ok).toBe(true)
+      expect(e.p({ action: 'postMessage', clientId: 'client-9997-zz', message: 'سلام آقا', ipHash: 'bad ip!' }).ok).toBe(true) // هش نامعتبر نادیده
+    })
+  })
 })

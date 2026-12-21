@@ -5,9 +5,9 @@ import { ApiError } from '../data/errors'
 import type { MessagePreset } from '../data/types'
 import { mediaUrl, parseManifest } from './manifest'
 import { activeOccasions, occasionCategories } from './occasion'
-import { activeBanners, categoryCounts, homeSlice, inCategory, sortContent } from './selectors'
+import { RAIL_LIMIT, activeBanners, categoryCounts, homeSlice, inCategory, sortContent } from './selectors'
 
-async function fetchJson(url: string): Promise<unknown> {
+export async function fetchJson(url: string): Promise<unknown> {
   let res: Response
   try { res = await fetch(url) } catch { throw new ApiError('network', 'اتصال برقرار نشد') }
   if (!res.ok) throw new ApiError(res.status === 404 ? 'not_found' : 'server', `خطا در دریافت (${res.status})`)
@@ -58,19 +58,22 @@ export function useOccasions() {
 export function useVideos() {
   const q = useManifest()
   const { boost } = useOccasions()
-  return { ...q, data: q.data ? sortContent(q.data.videos, boost) : undefined }
+  const data = useMemo(() => (q.data ? sortContent(q.data.videos, boost) : undefined), [q.data, boost])
+  return { ...q, data }
 }
 
 export function usePrayers() {
   const q = useManifest()
   const { boost } = useOccasions()
-  return { ...q, data: q.data ? sortContent(q.data.prayers, boost) : undefined }
+  const data = useMemo(() => (q.data ? sortContent(q.data.prayers, boost) : undefined), [q.data, boost])
+  return { ...q, data }
 }
 
 export function useMusic() {
   const q = useManifest()
   const { boost } = useOccasions()
-  return { ...q, data: q.data ? sortContent(q.data.music, boost) : undefined }
+  const data = useMemo(() => (q.data ? sortContent(q.data.music, boost) : undefined), [q.data, boost])
+  return { ...q, data }
 }
 
 /** بنرهای فعال یک جایگاه؛ «اکنون» هنگام mount ثابت می‌ماند تا لیست با هر رندر جابه‌جا نشود */
@@ -85,7 +88,7 @@ export function useCategories() {
   return q.data?.categories ?? []
 }
 
-/** صفحهٔ اصلی: با دستهٔ انتخابی (اختیاری) حداکثر `homeLimit` دعا و موزیک؛ chips با تعداد کل (دعا + موزیک) */
+/** صفحهٔ اصلی: با دستهٔ انتخابی (اختیاری) حداکثر `RAIL_LIMIT` (۱۲) دعا/نوا/ویدیو؛ chips با تعداد کل (دعا + موزیک) */
 export function useHomeContent(cat: string | null) {
   const q = useManifest()
   const { boost } = useOccasions()
@@ -100,10 +103,10 @@ export function useHomeContent(cat: string | null) {
       chips,
       active,
       totalAll: m.prayers.length + m.music.length,
-      prayers: homeSlice(inCategory(m.prayers, active), env.homeLimit, boost),
-      music: homeSlice(inCategory(m.music, active), env.homeLimit, boost),
+      prayers: homeSlice(inCategory(m.prayers, active), RAIL_LIMIT, boost),
+      music: homeSlice(inCategory(m.music, active), RAIL_LIMIT, boost),
       featured,
-      videos: homeSlice(vids.filter((v) => v !== featured), env.homeLimit, boost),
+      videos: homeSlice(vids.filter((v) => v !== featured), RAIL_LIMIT, boost),
     },
   }
 }

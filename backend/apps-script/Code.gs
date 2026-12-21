@@ -5,6 +5,9 @@
  *   SHEET_ID               (اختیاری؛ پیش‌فرض: اسپردشیت متصل به اسکریپت)
  *   AUTO_APPROVE           'true' → پیام‌ها بدون تأیید دستی نمایش داده شوند (پیش‌فرض false)
  *   ADMIN_TOKEN            برای addCause و تأیید/رد پیام‌ها (adminMessages/adminModerate)
+ *   PROXY_KEY              اگر پر باشد، همهٔ درخواست‌ها (به‌جز confirmPayment که راز خودش را دارد) باید همین کلید را داشته باشند
+ *                          (GET: پارامتر k ؛ POST: فیلد proxyKey). فقط Cloudflare Worker آن را می‌داند ⇒ آدرس Apps Script
+ *                          به‌تنهایی دیگر بی‌فایده است. خالی = رفتار قدیمی (برای مهاجرت مرحله‌ای؛ docs/SECURITY_SETUP.md)
  *   PAYMENTS_ENABLED       'true' = پرداخت آنلاین روشن (پیش‌فرض خاموش). کلید روشن/خاموش کل پرداخت.
  *   PAYMENT_ENDPOINT       آدرس /start سرویس پرداخت (سرور با IP ایران)
  *   PAYMENT_SHARED_SECRET  راز مشترک با سرویس پرداخت (SHARED_SECRET آن)
@@ -23,6 +26,11 @@ var RATE = { // {max, windowSec}
   postMessage: { max: 3, windowSec: 600 },
   addSalavat: { max: 60, windowSec: 60 },
   startPayment: { max: 5, windowSec: 600 }
+};
+var RATE_IP = { // سقف سخاوتمندانه‌تر برای «هش IP» که Worker می‌فرستد (CGNAT موبایل: چند کاربر یک IP)
+  postMessage: { max: 30, windowSec: 600 },
+  addSalavat: { max: 600, windowSec: 60 },
+  startPayment: { max: 50, windowSec: 600 }
 };
 var SHEETS = {
   // approved: 'true' منتشر | 'false' در انتظار تأیید | 'rejected' ردشده. kind: 'preset' | '' (متن آزاد)
@@ -86,14 +94,26 @@ function validClientId_(id) {
   return String(id);
 }
 
-function rateLimit_(action, clientId) {
+function bump_(cache, key, max, windowSec) {
+  var n = Number(cache.get(key) || 0);
+  if (n >= max) throw ApiErr_('rate_limited', 'درخواست‌ها زیاد است؛ کمی بعد تلاش کنید');
+  cache.put(key, String(n + 1), windowSec);
+}
+
+/** سقف برای clientId (ساختهٔ کلاینت) و، اگر Worker فرستاده باشد، برای هش IP (دور زدن با clientId تصادفی ممکن نیست). */
+function rateLimit_(action, clientId, ipHash) {
   var r = RATE[action];
   if (!r) return;
   var cache = CacheService.getScriptCache();
-  var key = 'rl:' + action + ':' + clientId;
-  var n = Number(cache.get(key) || 0);
-  if (n >= r.max) throw ApiErr_('rate_limited', 'درخواست‌ها زیاد است؛ کمی بعد تلاش کنید');
-  cache.put(key, String(n + 1), r.windowSec);
+  bump_(cache, 'rl:' + action + ':' + clientId, r.max, r.windowSec);
+  var ri = RATE_IP[action];
+  if (ri && /^[a-f0-9]{16,64}$/.test(String(ipHash || ''))) bump_(cache, 'rlip:' + action + ':' + ipHash, ri.max, ri.windowSec);
+}
+
+/** کلید Worker (PROXY_KEY). تنظیم‌نشده = بررسی خاموش. */
+function proxyOk_(provided) {
+  var key = prop_('PROXY_KEY', '');
+  return !key || String(provided || '') === key;
 }
 
 function withLock_(fn) {
@@ -189,7 +209,7 @@ function postMessage_(b) {
     message = v.message; name = v.name; phone = v.phone;
     approved = prop_('AUTO_APPROVE', 'false') === 'true'; // متن آزاد: به‌طور پیش‌فرض نیازمند تأیید مدیر
   }
-  rateLimit_('postMessage', clientId);
+  rateLimit_('postMessage', clientId, b.ipHash);
   withLock_(function () {
     sheet_('Messages').appendRow([
       uid_(), new Date().toISOString(), safeCell_(name), safeCell_(phone),
@@ -208,7 +228,7 @@ function getStats_() {
 
 function addSalavat_(b) {
   var clientId = validClientId_(b.clientId);
-  rateLimit_('addSalavat', clientId);
+  rateLimit_('addSalavat', clientId, b.ipHash);
   var count = b.count === undefined ? 1 : Number(b.count);
   if (!isFinite(count) || Math.floor(count) !== count || count < 1 || count > LIMITS.salavatBatchMax) throw ApiErr_('validation', 'تعداد نامعتبر');
   withLock_(function () {
@@ -380,7 +400,7 @@ function startPayment_(b) {
   }
   if (!paymentsEnabled_()) throw ApiErr_('server', 'پرداخت آنلاین فعلاً غیرفعال است');
   if (!(account ? account.online : cause.online)) throw ApiErr_('server', 'پرداخت آنلاین برای این مقصد فعال نیست');
-  rateLimit_('startPayment', clientId);
+  rateLimit_('startPayment', clientId, b.ipHash);
   var endpoint = prop_('PAYMENT_ENDPOINT', '');
   var shared = prop_('PAYMENT_SHARED_SECRET', '');
   if (!endpoint || !shared) throw ApiErr_('server', 'درگاه پرداخت هنوز تنظیم نشده');
@@ -468,6 +488,7 @@ function handle_(fn) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   return handle_(function () {
+    if (!proxyOk_(p.k)) throw ApiErr_('server', 'مجاز نیست');
     switch (p.action) {
       case 'messages': return listMessages_(p);
       case 'stats': return getStats_();
@@ -486,6 +507,8 @@ function doPost(e) {
     var b;
     try { b = JSON.parse((e && e.postData && e.postData.contents) || ''); } catch (err) { b = null; }
     if (!b || typeof b !== 'object') throw ApiErr_('validation', 'بدنه نامعتبر');
+    // confirmPayment از سرویس پرداخت می‌آید و راز مشترک خودش را دارد؛ بقیه فقط از Worker
+    if (b.action !== 'confirmPayment' && !proxyOk_(b.proxyKey)) throw ApiErr_('server', 'مجاز نیست');
     switch (b.action) {
       case 'postMessage': return postMessage_(b);
       case 'addSalavat': return addSalavat_(b);

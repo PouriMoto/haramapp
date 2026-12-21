@@ -5,13 +5,12 @@
     "music-fa.ir",
     "dls.musics-fa.com",
     "dlw.webahang.ir",
-    "evanmu.musitraf.ir",
-    "dl.musicdel.ir"
+    "evanmu.musitraf.ir"
   ],
   "categories": [
     {
       "id": "father-day",
-      "title": "روز پدر"
+      "title": "روز پدر - ولادت حضرت علی (ع)"
     },
     {
       "id": "mother-day",
@@ -38,25 +37,170 @@
       "order": 4
     },
     {
+      "id": "imam-mahdi",
+      "title": "امام مهدی (عج)",
+      "order": 17
+    },
+    {
+      "id": "eid",
+      "title": "اعیاد",
+      "order": 18
+    },
+    {
+      "id": "fatemeh",
+      "title": "حضرت فاطمه (س)",
+      "order": 19
+    },
+    {
+      "id": "imam-ali",
+      "title": "امام علی (ع)",
+      "order": 20
+    },
+    {
+      "id": "imam-reza",
+      "title": "امام رضا (ع)",
+      "order": 21
+    },
+    {
+      "id": "hajj",
+      "title": "اعمال حج",
+      "order": 21
+    },
+    {
+      "id": "prophet-muhammad",
+      "title": "پیامبر اکرم (ص)",
+      "order": 22
+    },
+    {
+      "id": "imam-askari",
+      "title": "امام حسن عسکری (ع)",
+      "order": 23
+    },
+    {
+      "id": "imam-baqer",
+      "title": "امام باقر (ع)",
+      "order": 24
+    },
+    {
+      "id": "imam-hadi",
+      "title": "امام هادی (ع)",
+      "order": 25
+    },
+    {
+      "id": "imam-hasan",
+      "title": "امام حسن (ع)",
+      "order": 26
+    },
+    {
+      "id": "imam-hosein",
+      "title": "امام حسین (ع)",
+      "order": 27
+    },
+    {
+      "id": "imam-javad",
+      "title": "امام جواد (ع)",
+      "order": 28
+    },
+    {
+      "id": "imam-kazem",
+      "title": "امام کاظم (ع)",
+      "order": 29
+    },
+    {
+      "id": "imam-sadeq",
+      "title": "امام صادق (ع)",
+      "order": 30
+    },
+    {
+      "id": "imam-sajjad",
+      "title": "امام سجاد (ع)",
+      "order": 31
+    },
+    {
+      "id": "historical",
+      "title": "مناسبت‌های تاریخی",
+      "order": 33
+    },
+    {
+      "id": "special-day",
+      "title": "روزهای خاص",
+      "order": 34
+    },
+    {
+      "id": "jihad",
+      "title": "جهاد و مقاومت",
+      "order": 35
+    },
+    {
       "id": "other",
       "title": "سایر",
       "order": 99
+    },
+    {
+      "id": "safar",
+      "title": "ماه صفر",
+      "order": 40
+    },
+    {
+      "id": "rabi1",
+      "title": "ربیع‌الاول",
+      "order": 41
+    },
+    {
+      "id": "rabi2",
+      "title": "ربیع‌الثانی",
+      "order": 42
+    },
+    {
+      "id": "jamadi1",
+      "title": "جمادی‌الاول",
+      "order": 43
+    },
+    {
+      "id": "jamadi2",
+      "title": "جمادی‌الثانی",
+      "order": 44
+    },
+    {
+      "id": "rajab",
+      "title": "ماه رجب",
+      "order": 45
+    },
+    {
+      "id": "shaban",
+      "title": "ماه شعبان",
+      "order": 46
+    },
+    {
+      "id": "shawwal",
+      "title": "ماه شوال",
+      "order": 47
+    },
+    {
+      "id": "zilqade",
+      "title": "ذی‌القعده",
+      "order": 48
+    },
+    {
+      "id": "zilhijja",
+      "title": "ذی‌الحجه",
+      "order": 49
     }
   ],
   "hijriOffsetDays": 0,
   "occasions": [
     {
       "id": "father-day",
-      "title": "روز پدر",
+      "title": "روز پدر - ولادت حضرت علی (ع)",
       "enabled": true,
-      "text": "مفاهیم مرتبط روز پدر : لمس کنید 👴",
+      "text": "پدر بار عالم را به دوش می کشد : کلیک کنید",
       "category": "father-day",
-      "hijri": {
-        "fromDay": 10,
-        "fromMonth": 7,
-        "toDay": 13,
-        "toMonth": 7
-      }
+      "ranges": [
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-22"
+        }
+      ]
     },
     {
       "id": "mother-day",
@@ -141,7 +285,8 @@
         "toDay": 20
       },
       "priority": 15,
-      "enabled": true
+      "enabled": true,
+      "category": "imam-hosein"
     },
     {
       "id": "reza-martyr",
@@ -153,7 +298,8 @@
         "toMonth": 2,
         "toDay": 30
       },
-      "priority": 25
+      "priority": 25,
+      "category": "imam-reza"
     },
     {
       "id": "reza-birth",
@@ -165,7 +311,8 @@
         "toMonth": 11,
         "toDay": 11
       },
-      "priority": 25
+      "priority": 25,
+      "category": "imam-reza"
     },
     {
       "id": "shaban-15",
@@ -178,16 +325,590 @@
         "toDay": 15
       },
       "priority": 15
+    },
+    {
+      "id": "imam-hosein-death",
+      "title": "شهادت امام حسین (ع) — عاشورا",
+      "category": "muharram",
+      "priority": 15,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 1,
+        "fromDay": 10,
+        "toMonth": 1,
+        "toDay": 10
+      }
+    },
+    {
+      "id": "imam-mahdi-birth",
+      "title": "ولادت امام مهدی (عج) — نیمه شعبان",
+      "category": "imam-mahdi",
+      "priority": 15,
+      "enabled": true,
+      "text": "نیمه شعبان؛ دعای عهد و نوای انتظار",
+      "hijri": {
+        "fromMonth": 8,
+        "fromDay": 13,
+        "toMonth": 8,
+        "toDay": 15
+      }
+    },
+    {
+      "id": "tasu-a",
+      "title": "تاسوعای حسینی",
+      "category": "muharram",
+      "priority": 16,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 1,
+        "fromDay": 9,
+        "toMonth": 1,
+        "toDay": 9
+      }
+    },
+    {
+      "id": "eid-fetr",
+      "title": "عید سعید فطر",
+      "category": "eid",
+      "priority": 20,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 10,
+        "fromDay": 1,
+        "toMonth": 10,
+        "toDay": 2
+      }
+    },
+    {
+      "id": "eid-ghadir",
+      "title": "عید غدیر خم",
+      "category": "eid",
+      "priority": 20,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 12,
+        "fromDay": 18,
+        "toMonth": 12,
+        "toDay": 18
+      }
+    },
+    {
+      "id": "fatemeh-death",
+      "title": "شهادت حضرت فاطمه (س) — فاطمیه",
+      "category": "fatemeh",
+      "priority": 20,
+      "enabled": true,
+      "text": "ایام فاطمیه؛ نوا و دعاهای ویژه",
+      "hijri": {
+        "fromMonth": 6,
+        "fromDay": 3,
+        "toMonth": 6,
+        "toDay": 3
+      }
+    },
+    {
+      "id": "imam-ali-birth",
+      "title": "ولادت امام علی (ع) — روز پدر",
+      "category": "imam-ali",
+      "priority": 20,
+      "enabled": true,
+      "text": "پدر بار عالم را به دوش می‌کشد",
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 13,
+        "toMonth": 7,
+        "toDay": 13
+      }
+    },
+    {
+      "id": "eid-qurban",
+      "title": "عید سعید قربان",
+      "category": "eid",
+      "priority": 25,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 12,
+        "fromDay": 10,
+        "toMonth": 12,
+        "toDay": 10
+      }
+    },
+    {
+      "id": "imam-ali-death",
+      "title": "شهادت امام علی (ع)",
+      "category": "imam-ali",
+      "priority": 25,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 9,
+        "fromDay": 21,
+        "toMonth": 9,
+        "toDay": 21
+      }
+    },
+    {
+      "id": "arafeh",
+      "title": "روز عرفه",
+      "category": "hajj",
+      "priority": 30,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 12,
+        "fromDay": 9,
+        "toMonth": 12,
+        "toDay": 9
+      }
+    },
+    {
+      "id": "mabath",
+      "title": "مبعث پیامبر اکرم (ص)",
+      "category": "prophet-muhammad",
+      "priority": 30,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 27,
+        "toMonth": 7,
+        "toDay": 27
+      }
+    },
+    {
+      "id": "nabi-birth",
+      "title": "ولادت پیامبر اکرم (ص)",
+      "category": "prophet-muhammad",
+      "priority": 30,
+      "enabled": true,
+      "text": "ولادت رحمت للعالمین؛ جشن‌ها و مولودی‌ها",
+      "hijri": {
+        "fromMonth": 3,
+        "fromDay": 17,
+        "toMonth": 3,
+        "toDay": 17
+      }
+    },
+    {
+      "id": "nabi-death",
+      "title": "رحلت پیامبر اکرم (ص)",
+      "category": "prophet-muhammad",
+      "priority": 30,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 2,
+        "fromDay": 28,
+        "toMonth": 2,
+        "toDay": 28
+      }
+    },
+    {
+      "id": "imam-askari-birth",
+      "title": "ولادت امام حسن عسکری (ع)",
+      "category": "imam-askari",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 4,
+        "fromDay": 8,
+        "toMonth": 4,
+        "toDay": 8
+      }
+    },
+    {
+      "id": "imam-askari-death",
+      "title": "شهادت امام حسن عسکری (ع)",
+      "category": "imam-askari",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 3,
+        "fromDay": 8,
+        "toMonth": 3,
+        "toDay": 8
+      }
+    },
+    {
+      "id": "imam-baqer-birth",
+      "title": "ولادت امام باقر (ع)",
+      "category": "imam-baqer",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 1,
+        "toMonth": 7,
+        "toDay": 1
+      }
+    },
+    {
+      "id": "imam-baqer-death",
+      "title": "شهادت امام باقر (ع)",
+      "category": "imam-baqer",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 12,
+        "fromDay": 7,
+        "toMonth": 12,
+        "toDay": 7
+      }
+    },
+    {
+      "id": "imam-hadi-birth",
+      "title": "ولادت امام هادی (ع)",
+      "category": "imam-hadi",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 12,
+        "fromDay": 15,
+        "toMonth": 12,
+        "toDay": 15
+      }
+    },
+    {
+      "id": "imam-hadi-death",
+      "title": "شهادت امام هادی (ع)",
+      "category": "imam-hadi",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 3,
+        "toMonth": 7,
+        "toDay": 3
+      }
+    },
+    {
+      "id": "imam-hasan-birth",
+      "title": "ولادت امام حسن (ع)",
+      "category": "imam-hasan",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 9,
+        "fromDay": 15,
+        "toMonth": 9,
+        "toDay": 15
+      }
+    },
+    {
+      "id": "imam-hasan-death",
+      "title": "شهادت امام حسن (ع)",
+      "category": "imam-hasan",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 2,
+        "fromDay": 28,
+        "toMonth": 2,
+        "toDay": 28
+      }
+    },
+    {
+      "id": "imam-hosein-birth",
+      "title": "ولادت امام حسین (ع)",
+      "category": "imam-hosein",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 8,
+        "fromDay": 3,
+        "toMonth": 8,
+        "toDay": 3
+      }
+    },
+    {
+      "id": "imam-javad-birth",
+      "title": "ولادت امام جواد (ع)",
+      "category": "imam-javad",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 10,
+        "toMonth": 7,
+        "toDay": 10
+      }
+    },
+    {
+      "id": "imam-javad-death",
+      "title": "شهادت امام جواد (ع)",
+      "category": "imam-javad",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 11,
+        "fromDay": 29,
+        "toMonth": 11,
+        "toDay": 29
+      }
+    },
+    {
+      "id": "imam-kazem-birth",
+      "title": "ولادت امام کاظم (ع)",
+      "category": "imam-kazem",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 2,
+        "fromDay": 7,
+        "toMonth": 2,
+        "toDay": 7
+      }
+    },
+    {
+      "id": "imam-kazem-death",
+      "title": "شهادت امام کاظم (ع)",
+      "category": "imam-kazem",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 25,
+        "toMonth": 7,
+        "toDay": 25
+      }
+    },
+    {
+      "id": "imam-sadeq-birth",
+      "title": "ولادت امام صادق (ع)",
+      "category": "imam-sadeq",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 3,
+        "fromDay": 17,
+        "toMonth": 3,
+        "toDay": 17
+      }
+    },
+    {
+      "id": "imam-sadeq-death",
+      "title": "شهادت امام صادق (ع)",
+      "category": "imam-sadeq",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 10,
+        "fromDay": 25,
+        "toMonth": 10,
+        "toDay": 25
+      }
+    },
+    {
+      "id": "imam-sajjad-birth",
+      "title": "ولادت امام سجاد (ع)",
+      "category": "imam-sajjad",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 8,
+        "fromDay": 5,
+        "toMonth": 8,
+        "toDay": 5
+      }
+    },
+    {
+      "id": "imam-sajjad-death",
+      "title": "شهادت امام سجاد (ع)",
+      "category": "imam-sajjad",
+      "priority": 40,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 1,
+        "fromDay": 25,
+        "toMonth": 1,
+        "toDay": 25
+      }
+    },
+    {
+      "id": "shaban",
+      "title": "ماه شعبان",
+      "category": "shaban",
+      "priority": 50,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 8,
+        "fromDay": 1,
+        "toMonth": 8,
+        "toDay": 30
+      }
+    },
+    {
+      "id": "rajab",
+      "title": "ماه رجب",
+      "category": "rajab",
+      "priority": 55,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 1,
+        "toMonth": 7,
+        "toDay": 30
+      }
+    },
+    {
+      "id": "baqi-demolition",
+      "title": "تخریب بقیع",
+      "category": "historical",
+      "priority": 60,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 8,
+        "toMonth": 7,
+        "toDay": 8
+      }
+    },
+    {
+      "id": "mubahala",
+      "title": "روز مباهله",
+      "category": "prophet-muhammad",
+      "priority": 60,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 12,
+        "fromDay": 24,
+        "toMonth": 12,
+        "toDay": 24
+      }
+    },
+    {
+      "id": "safar",
+      "title": "ماه صفر",
+      "category": "safar",
+      "priority": 60,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 2,
+        "fromDay": 1,
+        "toMonth": 2,
+        "toDay": 30
+      }
+    },
+    {
+      "id": "umm-davud",
+      "title": "ام داوود",
+      "category": "special-day",
+      "priority": 60,
+      "enabled": true,
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 15,
+        "toMonth": 7,
+        "toDay": 15
+      }
+    },
+    {
+      "id": "revolution-victory",
+      "title": "پیروزی انقلاب اسلامی ایران",
+      "category": "historical",
+      "priority": 60,
+      "jalali": {
+        "fromMonth": 11,
+        "fromDay": 22,
+        "toMonth": 11,
+        "toDay": 22
+      }
+    },
+    {
+      "id": "daheye-fajr",
+      "title": "دهه فجر انقلاب اسلامی",
+      "text": "دهه فجر؛ سالروز پیروزی انقلاب اسلامی ایران",
+      "category": "historical",
+      "priority": 65,
+      "jalali": {
+        "fromMonth": 11,
+        "fromDay": 12,
+        "toMonth": 11,
+        "toDay": 22
+      }
+    },
+    {
+      "id": "imam-khomeini-death",
+      "title": "رحلت امام خمینی (ره)",
+      "category": "historical",
+      "priority": 70,
+      "jalali": {
+        "fromMonth": 3,
+        "fromDay": 14,
+        "toMonth": 3,
+        "toDay": 14
+      }
+    },
+    {
+      "id": "iran-attacked",
+      "title": "حمله آمریکا و اسرائیل به ایران (دفاع مقدس ۴۰ روزه)",
+      "text": "سالروز حملهٔ تجاوزکارانهٔ آمریکا و اسرائیل به ایران — دفاع مقدس ۴۰ روزه",
+      "category": "jihad",
+      "priority": 70,
+      "jalali": {
+        "fromMonth": 12,
+        "fromDay": 9,
+        "toMonth": 12,
+        "toDay": 9
+      }
+    },
+    {
+      "id": "khamenei-martyrdom",
+      "title": "شهادت آیت‌الله خامنه‌ای، شهادت سرداران اسلام و کودکان میناب",
+      "text": "شهادت آیت‌الله خامنه‌ای رهبر جمهوری اسلامی ایران، سرداران اسلام و کودکان میناب",
+      "category": "jihad",
+      "priority": 72,
+      "jalali": {
+        "fromMonth": 12,
+        "fromDay": 9,
+        "toMonth": 12,
+        "toDay": 9
+      }
+    },
+    {
+      "id": "nowruz",
+      "title": "نوروز",
+      "category": "special-day",
+      "priority": 70,
+      "jalali": {
+        "fromMonth": 1,
+        "fromDay": 1,
+        "toMonth": 1,
+        "toDay": 4
+      }
+    },
+    {
+      "id": "iran-israel-war",
+      "title": "شروع جنگ ایران و اسرائیل (دفاع مقدس ۱۲ روزه)",
+      "text": "سالروز حملهٔ تجاوزکارانهٔ اسرائیل به ایران — دفاع مقدس ۱۲ روزه",
+      "category": "jihad",
+      "priority": 75,
+      "jalali": {
+        "fromMonth": 3,
+        "fromDay": 23,
+        "toMonth": 3,
+        "toDay": 23
+      }
+    },
+    {
+      "id": "yalda",
+      "title": "شب یلدا",
+      "text": "بلندترین شب سال؛ شب انس با قرآن، دیوان حافظ و دعا — شب‌نشینی با ذکر و صلوات",
+      "category": "special-day",
+      "priority": 72,
+      "jalali": {
+        "fromMonth": 9,
+        "fromDay": 30,
+        "toMonth": 10,
+        "toDay": 1
+      }
+    },
+    {
+      "id": "chaharshanbe-suri",
+      "title": "چهارشنبه‌سوری",
+      "text": "آخرین چهارشنبهٔ سال؛ پیشاپیش سلامت و آرامش را از خدا بخواهید — مراقب خود و دیگران باشیم",
+      "category": "special-day",
+      "priority": 71,
+      "special": "chaharshanbe-suri"
     }
   ],
   "prayers": [
-    {
-      "id": "masjed-koofeh",
-      "title": "مناجات مسجد کوفه",
-      "categories": [
-        "ramadan"
-      ]
-    },
     {
       "title": "زیارت عاشورا",
       "categories": [
@@ -196,7 +917,8 @@
       ],
       "pinned": true,
       "id": "ashoura",
-      "audio": "https://file.erfan.ir/files/sound/mafatih/891_744_18.mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/891_744_18.mp3?seed=10",
+      "libraryRef": "mafatih273"
     },
     {
       "id": "ahd",
@@ -204,7 +926,8 @@
       "audio": "https://file.erfan.ir/files/sound/mafatih/30_ahd_01.mp3?seed=10",
       "categories": [
         "other"
-      ]
+      ],
+      "libraryRef": "mafatih314"
     },
     {
       "id": "tavassol",
@@ -212,7 +935,8 @@
       "audio": "https://file.erfan.ir/files/sound/mafatih/24_tavassol_farahmand.mp3?seed=10",
       "categories": [
         "other"
-      ]
+      ],
+      "libraryRef": "mafatih52"
     },
     {
       "id": "ziyarat-aminollah",
@@ -221,7 +945,8 @@
       "categories": [
         "other",
         "qadr"
-      ]
+      ],
+      "libraryRef": "mafatih218"
     },
     {
       "title": "دعای ندبه",
@@ -229,7 +954,8 @@
         "other"
       ],
       "id": "nodbeh",
-      "audio": "https://file.erfan.ir/files/sound/mafatih/953_790_4.mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/953_790_4.mp3?seed=10",
+      "libraryRef": "mafatih312"
     },
     {
       "id": "komeil",
@@ -237,7 +963,8 @@
       "categories": [
         "other"
       ],
-      "audio": "https://file.erfan.ir/files/sound/mafatih/1044_Komeil.Samavati_YasDL.com.mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/1044_Komeil.Samavati_YasDL.com.mp3?seed=10",
+      "libraryRef": "mafatih41"
     },
     {
       "id": "alghame",
@@ -245,7 +972,8 @@
       "categories": [
         "other"
       ],
-      "audio": "https://file.erfan.ir/files/sound/mafatih/908_935_4.mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/908_935_4.mp3?seed=10",
+      "libraryRef": "mafatih274"
     },
     {
       "id": "ziyarat-zahra",
@@ -254,7 +982,8 @@
       "categories": [
         "fatemiyeh",
         "mother-day"
-      ]
+      ],
+      "libraryRef": "mafatih197"
     },
     {
       "categories": [
@@ -263,7 +992,8 @@
       ],
       "id": "yastashir",
       "title": "دعای یستشیر",
-      "audio": "https://file.erfan.ir/files/sound/mafatih/1035_636965586794828532video%20(1).mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/1035_636965586794828532video%20(1).mp3?seed=10",
+      "libraryRef": "mafatih45"
     },
     {
       "id": "mashlool",
@@ -271,7 +1001,8 @@
       "categories": [
         "other"
       ],
-      "audio": "https://file.erfan.ir/files/sound/mafatih/31_mashlool_farahmand.mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/31_mashlool_farahmand.mp3?seed=10",
+      "libraryRef": "mafatih44"
     },
     {
       "title": "دعای سمات",
@@ -279,7 +1010,8 @@
         "other"
       ],
       "id": "samat",
-      "audio": "https://file.erfan.ir/files/sound/mafatih/316_162_2.mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/316_162_2.mp3?seed=10",
+      "libraryRef": "mafatih43"
     },
     {
       "categories": [
@@ -287,7 +1019,8 @@
       ],
       "id": "aal-yaseen",
       "title": "زیارت آل یاسین",
-      "audio": "https://file.erfan.ir/files/sound/mafatih/1515_Fani-Ali-Aale-Yasin-Fa.mp3?seed=10"
+      "audio": "https://file.erfan.ir/files/sound/mafatih/1515_Fani-Ali-Aale-Yasin-Fa.mp3?seed=10",
+      "libraryRef": "mafatih983"
     }
   ],
   "music": [
@@ -328,15 +1061,6 @@
       ],
       "pinned": true,
       "cover": "https://cdn-images.dzcdn.net/images/cover/ad7fcab34b78bbd345c4d532a08a252f/0x1900-000000-80-0-0.jpg"
-    },
-    {
-      "title": "ما ماتت من مرض عدنه الاسباب",
-      "artist": "مداح عراقی ۱",
-      "src": "https://dl.musicdel.ir/tag/music/1405/08/12/unknown%20-%20Ma%20Matat%20(128).mp3",
-      "cover": "https://musicdel.ir/wp-content/uploads/2025/11/Unknown%20Artist-Ma%20Matat%20-musicdel.ir.jpg",
-      "categories": [
-        "fatemiyeh"
-      ]
     },
     {
       "title": "چادرت را بتکان روزی ما را بفرست",
@@ -386,12 +1110,13 @@
   ],
   "videos": [
     {
-      "title": "صلوات خاصه امام رضا (ع)",
-      "aparat": "ckn3o4e",
-      "poster": "https://static.ahlolbait.com/files/ahlolbait/old/12/image/salavate-khaseh.jpg",
+      "title": "روز مادر",
+      "aparat": "krh2a91",
       "categories": [
-        "other"
-      ]
+        "mother-day"
+      ],
+      "featured": true,
+      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7ooummARaUQ5_ra0-xBLcEHoZhFpJWdk9WOE4yvxT3w&s=10"
     },
     {
       "title": "روز مادر - مولودی - حاج حسین طاهری",
@@ -410,18 +1135,17 @@
       "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwzqHAUW1Yxy3AMzRfgVwdpYGn7D7AXwyoyD3HRMiFrw&s=10"
     },
     {
-      "title": "روز مادر - کلیپ تماس با مادران کل دنیا",
-      "aparat": "krh2a91",
+      "title": "صلوات خاصه امام رضا (ع)",
+      "aparat": "ckn3o4e",
+      "poster": "https://static.ahlolbait.com/files/ahlolbait/old/12/image/salavate-khaseh.jpg",
       "categories": [
-        "mother-day"
-      ],
-      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7ooummARaUQ5_ra0-xBLcEHoZhFpJWdk9WOE4yvxT3w&s=10"
+        "other"
+      ]
     },
     {
       "title": "معجزه امام رضا صابر خراسانی",
       "aparat": "beoc1bh",
-      "poster": "https://cdn.yjcnews.ir/files/fa/news/1398/4/23/10229745_123.jpg",
-      "featured": true
+      "poster": "https://cdn.yjcnews.ir/files/fa/news/1398/4/23/10229745_123.jpg"
     },
     {
       "title": "روضه جانسوز حضرت زهرا (س) / حاج حیدر خمسه",
@@ -444,20 +1168,6 @@
     }
   ],
   "banners": [
-    {
-      "id": "banner-mx3t341bmj3",
-      "kind": "campaign",
-      "placement": "both",
-      "enabled": true,
-      "title": "قرآن نئون",
-      "text": "قرآنی برای زمزمه و حفظ قرآن کریم",
-      "alt": "ورود به صفحه قرآن نئون",
-      "href": "https://pourimoto.github.io/quranapp_neon/",
-      "startsAt": "2026-11-01",
-      "endsAt": "2028-03-01",
-      "image": "img-mx543x2v.webp",
-      "sponsor": "اپ قرآن نئون؛ برای ورود به صفحه قرآن لمس کنید 🤲"
-    },
     {
       "id": "banner-father-day",
       "kind": "campaign",
@@ -502,6 +1212,52 @@
       "startsAt": "2026-11-01",
       "endsAt": "2026-11-21",
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2IxAt_ii6kNYnSbjl8B2FjUB2zp5akhecamYhsxaVgw&s=10"
+    }
+  ],
+  "links": [
+    {
+      "id": "estekhareh",
+      "title": "استخاره به قرآن کریم",
+      "subtitle": "با نظر آیت‌الله العظمی مکارم شیرازی (مد ظله العالی)",
+      "url": "https://quran.makarem.ir/fa/estekhareh",
+      "icon": "estekhareh",
+      "image": "estekhareh.webp",
+      "embed": false
+    },
+    {
+      "id": "hafez",
+      "title": "فال حافظ",
+      "subtitle": "نیت کنید و فال بگیرید",
+      "url": "https://www.hafez.it/",
+      "fallbackUrl": "https://www.fardayetaze.ir/horoscope/hafez/%D9%81%D8%A7%D9%84-%D8%AD%D8%A7%D9%81%D8%B8",
+      "icon": "hafez",
+      "image": "hafez.webp",
+      "embed": false
+    },
+    {
+      "id": "quran-neon",
+      "title": "قرآن نئون",
+      "subtitle": "خواندن قرآن با رابط زیبا",
+      "url": "https://pourimoto.github.io/quranapp_neon/",
+      "icon": "quran",
+      "image": "quran.webp"
+    }
+  ],
+  "streams": [
+    {
+      "id": "haram-razavi",
+      "title": "پخش زندهٔ حرم امام رضا (ع)",
+      "hls": "https://newlive.nasimrezvan.com/hls/Haramrazavi/index.m3u8"
+    },
+    {
+      "id": "haram-hosein",
+      "title": "پخش زندهٔ حرم امام حسین (ع)",
+      "hls": "https://stream.alkafeel.net/live/alkafeel/playlist.m3u8"
+    },
+    {
+      "id": "kazemain",
+      "title": "پخش زندهٔ حرم امامین کاظمین (امام جواد (ع) و امام موسی کاظم (ع))",
+      "hls": "https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8"
     }
   ]
 }

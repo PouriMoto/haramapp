@@ -1,6 +1,7 @@
 // هستهٔ خالص «مناسبت‌ها» و «هدف بنر» (بدون node:fs) — مشترک بین build (buildContent.mjs) و داشبورد (src/admin/model.ts).
 // مناسبت = {id,title,text?,category?, hijri?{fromMonth,fromDay,toMonth?,toDay}, ranges?[{from,to}], priority?, enabled?}
 //  - hijri: بازهٔ ماه/روز قمری (گذر از سال/ماه مجاز: from > to یعنی از پایان ماه تا ابتدای ماه بعد).
+//  - jalali: بازهٔ ماه/روز شمسی (هر سال تکرار می‌شود؛ مثل hijri، from>to = گذر از سال).
 //  - ranges: بازهٔ میلادی «ویژهٔ همان سال»؛ اگر برای سال جاری range تعریف شده باشد، فقط آن‌ها ملاک‌اند (جایگزین hijri برای آن سال).
 const ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
@@ -44,18 +45,29 @@ export function normalizeOccasions(raw, { catIds }) {
         errors.push(`${w}: بازهٔ قمری نامعتبر (ماه ۱ تا ۱۲، روز ۱ تا ۳۰؛ «تا ماه» اگر خالی باشد همان ماه شروع است)`)
       } else hijri = { fromMonth: h.fromMonth, fromDay: h.fromDay, toMonth, toDay: h.toDay }
     }
+    let jalali
+    if (o.jalali !== undefined) {
+      const h = o.jalali
+      const toMonth = h?.toMonth ?? h?.fromMonth
+      const toDay = h?.toDay ?? h?.fromDay
+      if (!h || !int(h.fromMonth, 1, 12) || !int(h.fromDay, 1, 31) || !int(toMonth, 1, 12) || !int(toDay, 1, 31)) {
+        errors.push(`${w}: بازهٔ شمسی نامعتبر (ماه ۱ تا ۱۲ فروردین=۱؛ روز ۱ تا ۳۱؛ «تا» اگر خالی باشد همان روز شروع است)`)
+      } else jalali = { fromMonth: h.fromMonth, fromDay: h.fromDay, toMonth, toDay }
+    }
+    const special = o.special === undefined || o.special === '' ? undefined : o.special
+    if (special !== undefined && special !== 'chaharshanbe-suri') errors.push(`${w}: قاعدهٔ ویژهٔ ناشناخته (${special})`)
     let ranges
     if (o.ranges !== undefined) {
       if (!Array.isArray(o.ranges) || o.ranges.some((r) => !r || !dateOk(r.from) || !dateOk(r.to) || r.from > r.to)) {
         errors.push(`${w}: بازهٔ میلادی نامعتبر (قالب 2026-12-01 تا 2026-12-10 و ابتدا ≤ انتها)`)
       } else if (o.ranges.length) ranges = o.ranges.map((r) => ({ from: r.from, to: r.to }))
     }
-    if (!hijri && !ranges && errors.length === before) errors.push(`${w}: حداقل یک بازهٔ قمری یا میلادی لازم است`)
+    if (!hijri && !jalali && !ranges && !special && errors.length === before) errors.push(`${w}: حداقل یک بازهٔ قمری، شمسی یا میلادی لازم است`)
     if (o.text !== undefined && typeof o.text !== 'string') errors.push(`${w}: متن باید رشته باشد`)
     if (errors.length > before) return
     list.push({
       id: o.id, title: String(o.title).slice(0, 80), ...(o.text ? { text: String(o.text).slice(0, 160) } : {}),
-      ...(o.category ? { category: o.category } : {}), ...(hijri ? { hijri } : {}), ...(ranges ? { ranges } : {}),
+      ...(o.category ? { category: o.category } : {}), ...(hijri ? { hijri } : {}), ...(jalali ? { jalali } : {}), ...(ranges ? { ranges } : {}), ...(special ? { special } : {}),
       priority: Number.isFinite(o.priority) ? o.priority : 0,
     })
   })

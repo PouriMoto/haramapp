@@ -6,22 +6,33 @@ import { KIND_ORDER, KINDS, type KindDef } from './fields'
 import type { AdminBackend, CommitInfo, RunInfo } from './github'
 import { resizeToWebp } from './image'
 import { ItemEditor, type EditorCtx } from './ItemEditor'
+import { ArtistsTab } from './ArtistsTab'
+import { LibraryTab } from './LibraryTab'
+import { OpsTab } from './OpsTab'
+import { LocalSavedError, withOps } from './ops'
+import { Toaster } from '../components/Toaster'
+import { toast } from '../components/toast'
+import { MadahiTab } from './MadahiTab'
 import { MessagesTab } from './MessagesTab'
 import {
   DEFAULT_CATEGORIES, linesToList, listOf, moveItem, replaceList, serialize, validateContentDoc, type Doc, type Item, type Kind,
 } from './model'
 
-type Tab = Kind | 'messages' | 'settings' | 'history'
+type Tab = Kind | 'messages' | 'madahi' | 'artists' | 'library' | 'ops' | 'settings' | 'history'
 type Pub = { phase: 'idle' | 'working' | 'watching' | 'done' | 'failed'; text: string; url?: string; errors?: string[] }
 interface Editing { def: KindDef; index: number; item: Item; text: string }
 interface TextEntry { base: string | null; text: string }
 
 const CONTENT_PATH = 'data/content.json'
 const CAUSES_PATH = 'data/causes.json'
+/** فایل‌هایی که روی ویندوز با CRLF ذخیره شده‌اند نباید همیشه «تغییرکرده» دیده شوند */
+const nl = (t: string | undefined) => (t ?? '').replace(/\r\n/g, '\n')
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 const labelOf = (def: KindDef) => def.label
 
-export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; onLock?(): void; onLogout?(): void }) {
+export function Dashboard({ gh: ghRaw, onLock, onLogout, workerBase }: { gh: AdminBackend | null; onLock?(): void; onLogout?(): void; workerBase?: string }) {
+  // هر commit استودیو در لاگ (data/ops/log.json) ثبت می‌شود؛ اگر شبکه قطع بود بستهٔ محلی دانلود می‌شود
+  const gh = useMemo(() => (ghRaw ? withOps(ghRaw) : null), [ghRaw])
   const local = gh?.mode === 'local'
   const [load, setLoad] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const [loadError, setLoadError] = useState('')
@@ -59,8 +70,8 @@ export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; o
     })()
   }, [gh, load])
 
-  const contentDirty = !!content && serialize(content) !== base.content
-  const causesDirty = !!causes && serialize(causes) !== base.causes
+  const contentDirty = !!content && serialize(content) !== nl(base.content)
+  const causesDirty = !!causes && serialize(causes) !== nl(base.causes)
   const referenced = useMemo(() => serialize(content) + serialize(causes), [content, causes])
   const pendingUploads = Object.keys(uploads).filter((p) => referenced.includes(p.split('/').pop() as string))
   const changedTexts = Object.entries(texts).filter(([id, t]) => {
@@ -173,7 +184,7 @@ export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; o
       for (const [path, doc, before, isDirty] of [[CONTENT_PATH, content, base.content, contentDirty], [CAUSES_PATH, causes, base.causes, causesDirty]] as const) {
         if (!isDirty) continue
         const fresh = await gh.getText(path)
-        if (fresh?.text !== before) { setPub({ phase: 'failed', text: `فایل ${path} روی GitHub تغییر کرده است (شاید از جای دیگری). صفحه را تازه کنید تا آخرین نسخه بارگذاری شود؛ تغییرات فعلی را قبلش یادداشت کنید.` }); return }
+        if (nl(fresh?.text) !== nl(before)) { setPub({ phase: 'failed', text: `فایل ${path} روی GitHub تغییر کرده است (شاید از جای دیگری). صفحه را تازه کنید تا آخرین نسخه بارگذاری شود؛ تغییرات فعلی را قبلش یادداشت کنید.` }); return }
         files.push({ path, text: serialize(doc) })
       }
       for (const [id, t] of liveTexts) files.push({ path: `data/prayers/${id}.md`, text: t.text.endsWith('\n') ? t.text : `${t.text}\n` })
@@ -182,6 +193,7 @@ export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; o
 
       setPub({ phase: 'working', text: 'ثبت تغییرات روی GitHub…' })
       const sha = await gh.commit(files, message.trim() || 'به‌روزرسانی محتوا از داشبورد')
+      toast('✓ روی GitHub ذخیره شد', 'ok', 2200)
       setBase({ content: serialize(content), causes: serialize(causes) })
       setTexts((t) => Object.fromEntries(Object.entries(t).map(([id, e]) => [id, { base: e.text, text: e.text }])))
       setDeletedTexts([])
@@ -195,7 +207,9 @@ export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; o
       }
       await watch(sha)
     } catch (e) {
+      const local = e instanceof LocalSavedError
       setPub({ phase: 'failed', text: e instanceof Error ? e.message : 'انتشار انجام نشد' })
+      toast(local ? '⚠ فقط محلی ذخیره شد (GitHub در دسترس نبود)' : '✖ انتشار انجام نشد', 'warn', 6000)
     }
   }
 
@@ -228,14 +242,15 @@ export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; o
     <div className="adm-note"><p className="field-err" role="alert">{loadError}</p><button type="button" className="btn" onClick={() => setLoad('idle')}>تلاش دوباره</button></div>
   )
 
-  const tabs: { id: Tab; label: string }[] = [...KIND_ORDER.map((k) => ({ id: k as Tab, label: labelOf(KINDS[k]) })), { id: 'messages', label: 'درد و دل‌ها' }, { id: 'settings', label: 'تنظیمات' }, { id: 'history', label: 'تاریخچه' }]
-  const def = tab !== 'settings' && tab !== 'history' && tab !== 'messages' ? KINDS[tab] : null
+  const tabs: { id: Tab; label: string }[] = [...KIND_ORDER.map((k) => ({ id: k as Tab, label: labelOf(KINDS[k]) })), { id: 'library', label: 'کتابخانه' }, { id: 'madahi', label: 'مداحی' }, { id: 'artists', label: 'مداحان' }, { id: 'ops', label: 'گزارش' }, { id: 'messages', label: 'درد و دل‌ها' }, { id: 'settings', label: 'تنظیمات' }, { id: 'history', label: 'تاریخچه' }]
+  const def = tab !== 'settings' && tab !== 'history' && tab !== 'messages' && tab !== 'madahi' && tab !== 'artists' && tab !== 'library' && tab !== 'ops' ? KINDS[tab] : null
   const list = def ? listOf(docOf(def), def.listKey) : []
   const needle = q.trim().toLowerCase()
   const hostsText = content && Array.isArray(content.allowedHosts) ? (content.allowedHosts as string[]).join('\n') : ''
 
   return (
     <div className="adm-dash">
+      <Toaster />
       <header className="adm-top">
         <h1>داشبورد مدیر{local && <small className="muted"> — حالت محلی (dev)</small>}</h1>
         {onLock && onLogout && (
@@ -247,7 +262,7 @@ export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; o
       </header>
 
       <nav className="adm-tabs" aria-label="بخش‌ها">
-        {tabs.map((t) => <button key={t.id} type="button" className={t.id === tab ? 'adm-tab adm-tab--on' : 'adm-tab'} onClick={() => { setTab(t.id); setQ('') }}>{t.label}</button>)}
+        {tabs.map((t) => <button key={t.id} type="button" aria-current={t.id === tab ? 'page' : undefined} className={t.id === tab ? 'adm-tab adm-tab--on' : 'adm-tab'} onClick={() => { setTab(t.id); setQ('') }}>{t.label}</button>)}
       </nav>
 
       {def && (
@@ -281,7 +296,11 @@ export function Dashboard({ gh, onLock, onLogout }: { gh: AdminBackend | null; o
         </section>
       )}
 
-      {tab === 'messages' && <MessagesTab />}
+      {tab === 'messages' && <MessagesTab workerBase={workerBase} />}
+      {tab === 'madahi' && <MadahiTab gh={gh} categories={categories} />}
+      {tab === 'artists' && <ArtistsTab gh={gh} />}
+      {tab === 'ops' && <OpsTab gh={gh} />}
+      {tab === 'library' && <LibraryTab gh={gh} occasions={ctx.targets.occasions} />}
 
       {tab === 'settings' && content && (
         <section className="adm-form">

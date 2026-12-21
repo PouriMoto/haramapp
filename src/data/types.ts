@@ -34,6 +34,8 @@ export interface NewMessage {
   message: string
   /** اگر پر باشد، متن سمت سرور از روی این شناسه گذاشته می‌شود و message نادیده گرفته می‌شود */
   presetId?: string
+  /** توکن Cloudflare Turnstile (اگر در site.json فعال باشد) */
+  turnstileToken?: string
   website?: string // honeypot: باید خالی بماند
 }
 

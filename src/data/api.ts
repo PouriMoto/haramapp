@@ -15,7 +15,7 @@ function notReady(): never {
 export function createApi(provider = env.dataProvider): Api {
   switch (provider) {
     case 'mock': return createMockApi()
-    case 'appsscript': return createAppsScriptApi(env.appsScriptUrl, getClientId)
+    case 'appsscript': return createAppsScriptApi(env.apiUrl, getClientId)
     case 'supabase': return notReady()
   }
 }
@@ -23,7 +23,7 @@ export function createApi(provider = env.dataProvider): Api {
 export function createHelpApi(provider = env.dataProvider): HelpApi {
   switch (provider) {
     case 'mock': return createMockHelpApi()
-    case 'appsscript': return createAppsScriptHelpApi(env.appsScriptUrl, `${env.mediaBaseUrl}/causes.json`)
+    case 'appsscript': return createAppsScriptHelpApi(env.apiUrl, `${env.mediaBaseUrl}/causes.json`)
     case 'supabase': return notReady()
   }
 }

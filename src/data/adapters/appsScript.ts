@@ -59,8 +59,8 @@ export function createAppsScriptApi(baseUrl: string, clientId: () => string): Ap
     postMessage: async (i) => {
       // جملهٔ آماده: فقط شناسه می‌رود (متن از سرور)؛ متن آزاد همیشه در انتظار تأیید می‌ماند
       const body = i.presetId
-        ? { presetId: i.presetId, name: i.name, website: i.website }
-        : { message: i.message, name: i.name, phone: i.phone, website: i.website }
+        ? { presetId: i.presetId, message: i.message, name: i.name, website: i.website, turnstileToken: i.turnstileToken }
+        : { message: i.message, name: i.name, phone: i.phone, website: i.website, turnstileToken: i.turnstileToken }
       const r = await t.post<PostMessageResult | null>({ action: 'postMessage', clientId: clientId(), ...body })
       return r?.status === 'published' ? { status: 'published' } : { status: i.presetId ? 'published' : 'pending' }
     },

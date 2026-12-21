@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from '../../components/toast'
+import { isOffline, offlineUrl, offlineUrlCached } from '../../lib/offline'
 import { readJson, removeKey, writeJson } from '../../lib/storage'
 import { nextRate, rateLabel, sanitizeRate } from './rate'
 import {
@@ -55,7 +56,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const a = audio()
     const t = currentRef.current
     if (t && !a.getAttribute('src')) {
-      a.src = t.src
+      a.src = offlineUrlCached(t.id) ?? t.src
       const at = pendingSeek.current
       if (at > 0) a.addEventListener('loadedmetadata', () => { a.currentTime = at }, { once: true })
       pendingSeek.current = 0
@@ -72,8 +73,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     setTime(0)
     setDuration(0)
     pendingSeek.current = 0
-    a.src = track.src
-    a.play().catch(() => { setError(true); toast('پخش نشد؛ اتصال را بررسی کنید', 'warn') })
+    const fail = () => { setError(true); toast('پخش نشد؛ اتصال را بررسی کنید', 'warn') }
+    const cached = offlineUrlCached(track.id)
+    if (cached || !isOffline(track.id)) {
+      a.src = cached ?? track.src // مسیر هم‌زمان: iOS پخش را فقط داخل همان لمس اجازه می‌دهد
+      a.play().catch(fail)
+    } else {
+      // ذخیره‌شده ولی آدرس هنوز ساخته نشده: اول از حافظهٔ برنامه بخوان، اگر نشد از لینک اصلی
+      void offlineUrl(track.id).then((u) => {
+        if (currentRef.current?.id !== track.id) return // کاربر در این فاصله آهنگ دیگری زد
+        a.src = u ?? track.src
+        a.play().catch(fail)
+      })
+    }
     toast(`در حال پخش: ${track.title}`)
     writeJson(RESUME, { track, time: 0 } satisfies Resume)
     if ('mediaSession' in navigator) {

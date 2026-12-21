@@ -5,7 +5,7 @@
  */
 import { normalizeOccasions, normalizeTarget } from '../../scripts/lib/occasionsCore.mjs'
 
-export type Kind = 'prayers' | 'music' | 'videos' | 'banners' | 'causes' | 'categories' | 'occasions'
+export type Kind = 'prayers' | 'music' | 'videos' | 'banners' | 'causes' | 'categories' | 'occasions' | 'streams'
 export type Item = Record<string, unknown>
 export type Doc = Record<string, unknown>
 
@@ -95,7 +95,7 @@ export function validateContentDoc(doc: Doc, opts: { causeIds?: readonly string[
   const hosts = (Array.isArray(doc.allowedHosts) ? (doc.allowedHosts as unknown[]) : DEFAULT_HOSTS).map((h) => String(h).trim().toLowerCase()).filter(Boolean)
   const catIds = new Set((Array.isArray(doc.categories) ? (doc.categories as Item[]).map((c) => str(c.id)) : DEFAULT_CATEGORIES.map((c) => c.id)))
   const seen = new Set<string>()
-  const tag = (k: Kind, i: number, it: Item) => `${{ prayers: 'دعا', music: 'نوا', videos: 'ویدیو', banners: 'بنر', causes: 'کارت', categories: 'دسته', occasions: 'مناسبت' }[k]} ${i + 1}${str(it.title) ? ` «${str(it.title)}»` : ''}`
+  const tag = (k: Kind, i: number, it: Item) => `${{ prayers: 'دعا', music: 'نوا', videos: 'ویدیو', banners: 'بنر', causes: 'کارت', categories: 'دسته', occasions: 'مناسبت', streams: 'پخش زنده' }[k]} ${i + 1}${str(it.title) ? ` «${str(it.title)}»` : ''}`
   const claim = (where: string, key: string) => { if (seen.has(key)) errors.push(`${where}: شناسهٔ تکراری`); seen.add(key) }
   const cats = (where: string, it: Item) => {
     const l = Array.isArray(it.categories) ? (it.categories as string[]) : []
@@ -125,6 +125,15 @@ export function validateContentDoc(doc: Doc, opts: { causeIds?: readonly string[
     if (!HASH_RE.test(str(v.aparat))) errors.push(`${w}: شناسهٔ آپارات نامعتبر (مثلاً ckn3o4e)`)
     if (v.poster !== undefined && !httpsOk(str(v.poster))) errors.push(`${w}: پوستر باید لینک https باشد`)
     cats(w, v)
+  })
+  const sseen = new Set<string>()
+  listOf(doc, 'streams').forEach((st, i) => {
+    const w = tag('streams', i, st)
+    if (!str(st.title)) errors.push(`${w}: عنوان لازم است`)
+    if (!/^[\w-]+$/.test(str(st.id))) errors.push(`${w}: شناسه لازم است (انگلیسی)`)
+    else if (sseen.has(str(st.id))) errors.push(`${w}: شناسهٔ تکراری`)
+    sseen.add(str(st.id))
+    if (!httpsOk(str(st.hls))) errors.push(`${w}: لینک پخش باید https باشد`)
   })
   // دسته‌ها
   if (doc.categories !== undefined) {

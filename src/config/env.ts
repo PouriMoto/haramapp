@@ -21,11 +21,20 @@ function cleanUrl(value: string | undefined): string {
 // تنظیمات اصلی از data/site.json می‌آید (vite آن را به __SITE__ تزریق می‌کند). متغیرهای VITE_* فقط «جایگزین» اختیاری‌اند.
 const site = typeof __SITE__ === 'undefined' ? {} : __SITE__
 const appsScriptUrl = cleanUrl(raw.VITE_APPS_SCRIPT_URL) || cleanUrl(site.appsScriptUrl)
+// آدرس Cloudflare Worker (مثلاً https://api.haramapp.ir/api). پر باشد، اپ همهٔ درخواست‌ها را از آن می‌فرستد (نه مستقیم به Apps Script).
+const workerApi = cleanUrl(site.apiUrl)
+const originOf = (u: string): string => { try { return new URL(u).origin } catch { return '' } }
 
 export const env = Object.freeze({
   // آدرس Apps Script پر باشد → اپ واقعی (appsscript)، خالی → داده نمایشی (mock)
-  dataProvider: oneOf(raw.VITE_DATA_PROVIDER, DATA_PROVIDERS, appsScriptUrl ? 'appsscript' : 'mock'),
+  dataProvider: oneOf(raw.VITE_DATA_PROVIDER, DATA_PROVIDERS, appsScriptUrl || workerApi ? 'appsscript' : 'mock'),
   appsScriptUrl,
+  /** مقصد واقعی درخواست‌های داده: Worker اگر تنظیم شده، وگرنه Apps Script */
+  apiUrl: workerApi || appsScriptUrl,
+  /** مبدأ Worker برای /admin-api (ورود با Cloudflare Access)؛ خالی = حالت Worker خاموش */
+  workerBase: originOf(workerApi),
+  /** کلید عمومی Turnstile؛ خالی = بدون کپچا */
+  turnstileSiteKey: (site.turnstileSiteKey ?? '').trim(),
   supabaseUrl: cleanUrl(raw.VITE_SUPABASE_URL),
   supabaseAnonKey: (raw.VITE_SUPABASE_ANON_KEY ?? '').trim(),
   // محتوا (manifest و متن دعاها) در همین سایت و پوشهٔ content/ است؛ با VITE_MEDIA_BASE_URL می‌شود به میزبان دیگری برد.

@@ -5,6 +5,7 @@ import { toast } from '../../components/toast'
 import { usePresets } from '../../content/hooks'
 import { ApiError, ValidationError } from '../../data/errors'
 import { usePostMessage } from '../../data/hooks/useMessages'
+import { useTurnstile } from './useTurnstile'
 
 const MAX = 1000
 
@@ -12,6 +13,8 @@ export function MessageSheet({ open, onClose }: { open: boolean; onClose(): void
   const uid = useId()
   const post = usePostMessage()
   const presets = usePresets().data ?? []
+  const ts = useTurnstile(open)
+  const blocked = ts.enabled && !ts.token // با کپچای فعال، تا تأیید امنیتی ارسال ممکن نیست
   const [message, setMessage] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -22,14 +25,18 @@ export function MessageSheet({ open, onClose }: { open: boolean; onClose(): void
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    post.mutate({ message, name, phone, website }, {
+    if (blocked) return
+    post.mutate({ message, name, phone, website, turnstileToken: ts.token }, {
+      onSettled: () => ts.reset(),
       onSuccess: () => { setMessage(''); setName(''); setPhone(''); toast('درد و دل شما ثبت شد؛ پس از تأیید مدیر نمایش داده می‌شود', 'ok', 4000) },
     })
   }
 
   // جملهٔ آماده: با یک لمس ارسال و فوراً منتشر می‌شود (متن سمت سرور است)
-  const sendPreset = (presetId: string) => post.mutate({ message: '', presetId, name, website }, {
-    onSuccess: () => { setName(''); toast('درد و دل شما ثبت شد و در لیست نمایش داده شد 🌹', 'ok', 3500); onClose() },
+  // متن هم می‌رود: سرور جدید آن را نادیده می‌گیرد و متن خودش را می‌گذارد؛ سرور قدیمی (Code.gs منتشرنشدهٔ جدید) آن را «متن آزاد در انتظار تأیید» می‌پذیرد، نه خطای «متن کوتاه».
+  const sendPreset = (presetId: string, text: string) => post.mutate({ message: text, presetId, name, website, turnstileToken: ts.token }, {
+    onSettled: () => ts.reset(),
+    onSuccess: (r) => { setName(''); toast(r.status === 'published' ? 'درد و دل شما ثبت شد و در لیست نمایش داده شد 🌹' : 'درد و دل شما ثبت شد؛ پس از تأیید مدیر نمایش داده می‌شود', 'ok', 3500); onClose() },
     onError: () => toast('ارسال انجام نشد؛ دوباره تلاش کنید', 'warn'),
   })
 
@@ -71,15 +78,24 @@ export function MessageSheet({ open, onClose }: { open: boolean; onClose(): void
             {/* تله ضد ربات: برای کاربر نامرئی */}
             <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
 
+            {ts.enabled && (
+              <div className="turnstile">
+                <div ref={ts.ref} />
+                {ts.status === 'failed' && (
+                  <p className="field-err" role="alert">تأیید امنیتی بارگذاری نشد؛ اتصال اینترنت را بررسی کنید. <button type="button" className="link-btn" onClick={ts.retry}>تلاش دوباره</button></p>
+                )}
+              </div>
+            )}
+
             {generalErr && <p className="field-err" role="alert">{generalErr}</p>}
-            <button type="submit" className="btn btn--block" disabled={post.isPending}>{post.isPending ? 'در حال ارسال…' : 'ارسال متن'}</button>
+            <button type="submit" className="btn btn--block" disabled={post.isPending || blocked}>{post.isPending ? 'در حال ارسال…' : 'ارسال متن'}</button>
 
             {presets.length > 0 && (
               <>
                 <p className="sheet__sub" id={`${uid}-pr`}>یا با یک لمس بگویید (با همان نامِ بالا، فوراً منتشر می‌شود)</p>
                 <div className="chips preset-chips" role="group" aria-labelledby={`${uid}-pr`}>
                   {presets.map((p) => (
-                    <button key={p.id} type="button" className="chip preset-chip" disabled={post.isPending} onClick={() => sendPreset(p.id)}>{p.text}</button>
+                    <button key={p.id} type="button" className="chip preset-chip" disabled={post.isPending || blocked} onClick={() => sendPreset(p.id, p.text)}>{p.text}</button>
                   ))}
                 </div>
               </>

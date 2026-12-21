@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { resolveMedia } from '../content/hooks'
 import type { Banner as BannerData } from '../content/types'
@@ -6,10 +7,11 @@ const LABEL = { ad: 'تبلیغ', campaign: 'کمپین' } as const
 
 /** بنر کوچک ۳:۱. همیشه برچسب «تبلیغ/کمپین» دارد (شفافیت برای کاربر). بدون ردیاب. */
 export function Banner({ banner }: { banner: BannerData }) {
+  const [bad, setBad] = useState(false) // تصویر hotlink خراب شد ⇒ نسخهٔ متنی
   const body = (
     <>
-      {banner.image ? (
-        <img src={resolveMedia(banner.image)} alt={banner.alt ?? banner.title ?? ''} loading="lazy" decoding="async" width={1200} height={400} />
+      {banner.image && !bad ? (
+        <img src={resolveMedia(banner.image)} alt={banner.alt ?? banner.title ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setBad(true)} width={1200} height={400} />
       ) : (
         <div className="banner__text">
           <strong>{banner.title}</strong>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ListState } from '../../components/ListState'
 import { useManifest } from '../../content/hooks'
-import { musicTrack, prayerTrack } from '../../content/tracks'
+import { musicTrack } from '../../content/tracks'
 import { MusicRow } from '../music/MusicRow'
 import { PrayerRow } from '../prayers/PrayerRow'
 import { VideoCard } from '../videos/VideoCard'
@@ -32,7 +32,7 @@ export function FavoritesPage() {
         </div>
       )}
       <ListState loading={m.isPending} error={m.isError} empty={total === 0} emptyText="هنوز چیزی را با قلب ♡ علامت نزده‌اید." onRetry={() => void m.refetch()}>
-        {show('prayer') && g.prayer.length > 0 && <ul className="rows">{g.prayer.map((p) => <PrayerRow key={p.id} prayer={p} track={prayerTrack(p)} />)}</ul>}
+        {show('prayer') && g.prayer.length > 0 && <ul className="rows">{g.prayer.map((p) => <PrayerRow key={p.id} prayer={p} />)}</ul>}
         {show('music') && g.music.length > 0 && <ul className="rows" style={{ marginTop: 10 }}>{g.music.map((x, i) => <MusicRow key={x.id} music={x} track={queue[i]} queue={queue} />)}</ul>}
         {show('video') && g.video.length > 0 && <ul className="rows" style={{ marginTop: 10 }}>{g.video.map((v) => <VideoCard key={v.id} video={v} />)}</ul>}
       </ListState>

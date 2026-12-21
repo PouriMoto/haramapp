@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 declare const __BUILD_ID__: string
-declare const __SITE__: { appsScriptUrl?: string; domain?: string; homeLimit?: number }
+declare const __SITE__: { appsScriptUrl?: string; apiUrl?: string; turnstileSiteKey?: string; csp?: boolean; domain?: string; homeLimit?: number }
 
 interface ImportMetaEnv {
   readonly VITE_DATA_PROVIDER?: string

@@ -19,3 +19,7 @@ export function toggleFavorite(id: string, title: string) {
 export function useFavorites(): readonly string[] {
   return useSyncExternalStore((cb) => { listeners.add(cb); return () => { listeners.delete(cb) } }, () => favs, () => [])
 }
+
+/** پاک‌کردن همه؛ برای بازگردانی با Undo همان آرایه را به restoreFavorites بدهید. */
+export function clearFavorites() { favs = []; writeJson(KEY, favs); emit() }
+export function restoreFavorites(ids: readonly string[]) { favs = [...ids]; writeJson(KEY, favs); emit() }

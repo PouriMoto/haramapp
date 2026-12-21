@@ -1,0 +1,329 @@
+{
+ "source": "erfan.ir",
+ "items": [
+  {
+   "id": "sahifeh1",
+   "title": "دعا در توحید و ستایش خداوند",
+   "kind": "dua",
+   "number": 1
+  },
+  {
+   "id": "sahifeh2",
+   "title": "دعا در صلوات و درود بر رسول خدا و بیان اوصاف آن حضرت",
+   "kind": "dua",
+   "number": 2
+  },
+  {
+   "id": "sahifeh3",
+   "title": "دعا برای فرشتگان و حاملان عرش",
+   "kind": "dua",
+   "number": 3
+  },
+  {
+   "id": "sahifeh4",
+   "title": "دعا در درود بر پیروان و تصدیق کنندگان پیامبران",
+   "kind": "dua",
+   "number": 4
+  },
+  {
+   "id": "sahifeh5",
+   "title": "دعا برای خود و دوستان و نزدیکان",
+   "kind": "dua",
+   "number": 5
+  },
+  {
+   "id": "sahifeh6",
+   "title": "دعا برای صبح و شب",
+   "kind": "dua",
+   "number": 6
+  },
+  {
+   "id": "sahifeh7",
+   "title": "دعا برای پیشآمدهای سخت و اندوهناک",
+   "kind": "dua",
+   "number": 7
+  },
+  {
+   "id": "sahifeh8",
+   "title": "دعا برای پناه بردن به خدا از سختی ها",
+   "kind": "dua",
+   "number": 8
+  },
+  {
+   "id": "sahifeh9",
+   "title": "دعا برای طلب بخشش و آمرزش از خدا",
+   "kind": "dua",
+   "number": 9
+  },
+  {
+   "id": "sahifeh10",
+   "title": "دعای پناه بردن به خداوند",
+   "kind": "dua",
+   "number": 10
+  },
+  {
+   "id": "sahifeh11",
+   "title": "دعا برای عاقبت به خیری",
+   "kind": "dua",
+   "number": 11
+  },
+  {
+   "id": "sahifeh12",
+   "title": "دعا در اعتراف به گناه و درخواست توبه",
+   "kind": "dua",
+   "number": 12
+  },
+  {
+   "id": "sahifeh13",
+   "title": "دعا در طلب حوائج از خداوند",
+   "kind": "dua",
+   "number": 13
+  },
+  {
+   "id": "sahifeh14",
+   "title": "دعا برای ستم و ستمدیده و مظلوم",
+   "kind": "dua",
+   "number": 14
+  },
+  {
+   "id": "sahifeh15",
+   "title": "دعا برای بیماری و اندوه و بلا و مریضی",
+   "kind": "dua",
+   "number": 15
+  },
+  {
+   "id": "sahifeh16",
+   "title": "دعا برای طلب عفو و بخشش از گناهان و عیوب",
+   "kind": "dua",
+   "number": 16
+  },
+  {
+   "id": "sahifeh17",
+   "title": "دعای پناه بردن به خداوند از شر شیطان",
+   "kind": "dua",
+   "number": 17
+  },
+  {
+   "id": "sahifeh18",
+   "title": "دعا برای دفع بلا و طلب عافیت",
+   "kind": "dua",
+   "number": 18
+  },
+  {
+   "id": "sahifeh19",
+   "title": "دعا برای درخواست و طلب باران",
+   "kind": "dua",
+   "number": 19
+  },
+  {
+   "id": "sahifeh20",
+   "title": "دعا در مکارم اخلاق و اعمال پسندیده",
+   "kind": "dua",
+   "number": 20
+  },
+  {
+   "id": "sahifeh21",
+   "title": "دعای برای زمان هجوم غم و اندوه و نگرانی از گناه",
+   "kind": "dua",
+   "number": 21
+  },
+  {
+   "id": "sahifeh22",
+   "title": "دعا برای سختی و دشواری امور",
+   "kind": "dua",
+   "number": 22
+  },
+  {
+   "id": "sahifeh23",
+   "title": "دعا برای عافیت و شکر بر آن",
+   "kind": "dua",
+   "number": 23
+  },
+  {
+   "id": "sahifeh24",
+   "title": "دعا برای پدر و مادر",
+   "kind": "dua",
+   "number": 24
+  },
+  {
+   "id": "sahifeh25",
+   "title": "دعای پدر و مادر درباره فرزندان",
+   "kind": "dua",
+   "number": 25
+  },
+  {
+   "id": "sahifeh26",
+   "title": "دعا برای همسایه ها و دوستان",
+   "kind": "dua",
+   "number": 26
+  },
+  {
+   "id": "sahifeh27",
+   "title": "دعا برای مرزداران",
+   "kind": "dua",
+   "number": 27
+  },
+  {
+   "id": "sahifeh28",
+   "title": "دعا برای پناه بردن به خداوند",
+   "kind": "dua",
+   "number": 28
+  },
+  {
+   "id": "sahifeh29",
+   "title": "دعا به وقت تنگی رزق و روزی",
+   "kind": "dua",
+   "number": 29
+  },
+  {
+   "id": "sahifeh30",
+   "title": "دعا برای پرداخت قرض و دین و وام",
+   "kind": "dua",
+   "number": 30
+  },
+  {
+   "id": "sahifeh31",
+   "title": "دعا در توبه و بازگشت",
+   "kind": "dua",
+   "number": 31
+  },
+  {
+   "id": "sahifeh32",
+   "title": "دعای پس از نماز شب",
+   "kind": "dua",
+   "number": 32
+  },
+  {
+   "id": "sahifeh33",
+   "title": "دعا در استخاره و درخواست خیر و نیکی",
+   "kind": "dua",
+   "number": 33
+  },
+  {
+   "id": "sahifeh34",
+   "title": "دعا برای رسوایی در گناه",
+   "kind": "dua",
+   "number": 34
+  },
+  {
+   "id": "sahifeh35",
+   "title": "دعا در رضا و خشنودی به داده‌های الهی",
+   "kind": "dua",
+   "number": 35
+  },
+  {
+   "id": "sahifeh36",
+   "title": "دعا هنگام نظر به ابر و برق و شنیدن بانگ رعد",
+   "kind": "dua",
+   "number": 36
+  },
+  {
+   "id": "sahifeh37",
+   "title": "دعا در اعتراف به ناتوانی از شکر",
+   "kind": "dua",
+   "number": 37
+  },
+  {
+   "id": "sahifeh38",
+   "title": "دعا در پوزش از کوتاهی در حقوق بندگان و طلب آزادی از آتش",
+   "kind": "dua",
+   "number": 38
+  },
+  {
+   "id": "sahifeh39",
+   "title": "دعا در طلب عفو و بخشش",
+   "kind": "dua",
+   "number": 39
+  },
+  {
+   "id": "sahifeh40",
+   "title": "دعا به وقت یاد مرگ",
+   "kind": "dua",
+   "number": 40
+  },
+  {
+   "id": "sahifeh41",
+   "title": "دعا در درخواست پرده‌پوشی و حفظ شدن از حادثه‌ها",
+   "kind": "dua",
+   "number": 41
+  },
+  {
+   "id": "sahifeh42",
+   "title": "دعا به وقت ختم قران",
+   "kind": "dua",
+   "number": 42
+  },
+  {
+   "id": "sahifeh43",
+   "title": "دعا هنگام نگاه کردن به هلال",
+   "kind": "dua",
+   "number": 43
+  },
+  {
+   "id": "sahifeh44",
+   "title": "دعا به وقت فرا رسیدن ماه مبارک رمضان",
+   "kind": "dua",
+   "number": 44
+  },
+  {
+   "id": "sahifeh45",
+   "title": "دعا به هنگام وداع با ماه مبارک رمضان",
+   "kind": "dua",
+   "number": 45
+  },
+  {
+   "id": "sahifeh46",
+   "title": "دعای بعد از بازگشت از نماز عید فطر و جمعه",
+   "kind": "dua",
+   "number": 46
+  },
+  {
+   "id": "sahifeh47",
+   "title": "دعای عرفه امام سجاد",
+   "kind": "dua",
+   "number": 47
+  },
+  {
+   "id": "sahifeh48",
+   "title": "دعا برای روز عید قربان و جمعه",
+   "kind": "dua",
+   "number": 48
+  },
+  {
+   "id": "sahifeh49",
+   "title": "دعا برای دفع شرّ دشمنان و ردّ فشار آن‌ها",
+   "kind": "dua",
+   "number": 49
+  },
+  {
+   "id": "sahifeh50",
+   "title": "دعا در مقام ترس از خدا",
+   "kind": "dua",
+   "number": 50
+  },
+  {
+   "id": "sahifeh51",
+   "title": "دعا برای تضرّع و زاری به درگاه خداوند",
+   "kind": "dua",
+   "number": 51
+  },
+  {
+   "id": "sahifeh52",
+   "title": "دعا برای اصرار در درخواست از خداوند",
+   "kind": "dua",
+   "number": 52
+  },
+  {
+   "id": "sahifeh53",
+   "title": "دعا در اظهار ذلّت به پیشگاه خداوند",
+   "kind": "dua",
+   "number": 53
+  },
+  {
+   "id": "sahifeh54",
+   "title": "درخواست از خدا برای دور کردن غم و اندوه",
+   "kind": "other",
+   "number": 54
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+/* ───── نشست ۱۲: ردیف‌های افقی، کارت‌های کوچک، مداحان، نوار چسبان دعا، تنظیمات ───── */
+
+/* ردیف افقی: از لبهٔ صفحه بیرون می‌زند تا اسکرول طبیعی به‌نظر برسد */
+.hs { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  margin-inline: -20px; padding: 4px 20px 10px; scroll-padding-inline: 20px; scrollbar-width: thin; }
+.hs::-webkit-scrollbar { height: 4px; }
+.hs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.hs__item { flex: none; scroll-snap-align: start; }
+.hs__more { flex: none; width: 84px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  border: 1px dashed var(--primary-light); border-radius: 16px; color: var(--primary-dark); font-weight: 700; font-size: .82rem; text-decoration: none; }
+.hs__more-i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; }
+
+/* کارت کوچک (نوا/دعا/ویدیو) */
+.hcard { width: 142px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-1); overflow: hidden; }
+.hcard--on { border-color: var(--primary-light); box-shadow: var(--shadow-2); }
+.hcard--video { width: 236px; }
+.hcard__main { display: flex; flex-direction: column; gap: 4px; text-align: start; width: 100%; padding: 0 0 4px; color: inherit; font: inherit; cursor: pointer; background: transparent; border: 0; }
+.hcard__img { position: relative; display: block; width: 100%; aspect-ratio: 1; background: var(--primary); overflow: hidden; }
+.hcard__img--wide { aspect-ratio: 16 / 9; }
+.hcard__img--gold { background: var(--secondary-light); }
+.hcard__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hcard__ph { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.hcard__ph--music { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+.hcard__ph--gold { color: var(--secondary); }
+.hcard__ph--video { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+.hcard__t { padding: 0 10px; margin-top: 4px; font-size: .86rem; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.4em; }
+.hcard__s { padding: 0 10px; font-size: .74rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hcard__tools { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 4px; margin-top: auto; }
+.hcard__tools .row__fav { width: 34px; height: 40px; }
+.hcard__tools .row__play { width: 38px; height: 38px; margin: 0; }
+.video__play--sm { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.5); color: #fff; }
+
+/* ذخیره در برنامه */
+.dl--on { color: #1b8a4a; }
+.dl--busy { pointer-events: none; }
+.dl__pct { font-size: .72rem; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+
+/* مداحان */
+.hs__item--artist { width: 92px; }
+.artist-chip { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--text); text-align: center; }
+.artist-chip strong { font-size: .8rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.artist-chip small { font-size: .7rem; color: var(--text-muted); }
+.avatar { flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; font-weight: 800; border: 2px solid var(--secondary); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.artist-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.artist-head .page-title { margin: 0; }
+
+/* پنجرهٔ پخش ویدیو */
+.video-dlg { display: flex; flex-direction: column; gap: 12px; }
+.video-dlg .video__frame { border-radius: 14px; overflow: hidden; }
+
+/* کارت نکتهٔ ساعت: باکس چشم‌گیر آبی‌شب با تأکید طلایی (جدا از رنگ طلایی درد و دل) */
+.wisdom { position: relative; overflow: hidden; gap: 10px; margin: 14px 0; padding: 18px 18px 14px; border: 1px solid rgba(212,175,55,.55); border-radius: 20px;
+  background: linear-gradient(150deg, #0f4766 0%, #0a2a46 60%, #1a2f63 100%); color: #fff; box-shadow: 0 8px 24px rgba(10,42,70,.32); }
+.wisdom--sahifa { background: linear-gradient(150deg, #134e4a 0%, #0b2f3f 60%, #1b2c5e 100%); }
+.wisdom__q { position: absolute; inset-block-start: 8px; inset-inline-end: 12px; color: rgba(212,175,55,.28); }
+.wisdom__chip { align-self: flex-start; padding: 3px 12px; border-radius: 20px; background: rgba(212,175,55,.2); color: #f1d675; font-size: .75rem; font-weight: 700; }
+.wisdom__text { font-size: 1.04rem; line-height: 2.1; font-weight: 500; color: #fff; }
+.wisdom p.wisdom__text { font-size: 1.04rem; }
+.wisdom__src { display: flex; flex-direction: column; gap: 2px; font-size: .78rem; color: rgba(255,255,255,.78); border-top: 1px solid rgba(255,255,255,.16); padding-top: 8px; }
+.wisdom__src strong { color: #f1d675; font-size: .84rem; }
+.wisdom .wisdom__more { color: #f1d675; align-self: flex-end; }
+.wisdom--skel { min-height: 170px; background: var(--border); box-shadow: none; border-color: var(--border); }
+
+/* قرآن نئون (بالا) و درد و دل (پایین) */
+.tool-grid--lg .tool-card { padding: 14px; min-height: 92px; border-radius: 20px; }
+.tool-grid--lg .tool-card img { width: 72px; height: 72px; border-radius: 18px; }
+.tool-grid--lg .tool-card__t strong { font-size: 1.08rem; }
+.tools .feel-card, .tools .tool-grid { margin-top: 10px; }
+.feel-card { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 80px; padding: 10px 12px; border: 0; border-radius: 16px; cursor: pointer; text-align: start; font: inherit; color: #fff;
+  background: linear-gradient(135deg, #b0486a, #6e2342); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
+.feel-card__ic { flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.16); }
+.feel-card__t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.feel-card__t strong { font-size: .98rem; }
+.feel-card__t small { font-size: .72rem; opacity: .88; line-height: 1.6; }
+
+/* نوار چسبان صفحهٔ دعا: دکمهٔ بزرگ پخش + قاری؛ با پخش، به پلیر تبدیل می‌شود */
+.dock { margin: 4px 0 14px; } /* ثابت (غیرچسبان): پلیر همان MiniPlayer پایین است */
+.dock__btns { display: flex; gap: 8px; }
+.dock__play, .dock__reciter { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 14px; border-radius: 18px; border: 0; font: inherit; cursor: pointer; text-align: start; color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark)); box-shadow: var(--shadow-2); }
+.dock__play { flex: 1 1 0; }
+.dock__reciter { flex: 0 0 38%; background: var(--surface); color: var(--primary-dark); border: 1.5px solid var(--primary); box-shadow: var(--shadow-1); }
+.dock__play span, .dock__reciter span { display: flex; flex-direction: column; min-width: 0; }
+.dock__play strong { font-size: 1.05rem; }
+.dock__play small, .dock__reciter small { font-size: .72rem; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock--player { background: var(--surface); border: 1px solid var(--primary-light); border-radius: 18px; padding: 10px 12px 8px; box-shadow: 0 6px 24px rgba(0,0,0,.14); }
+:root[data-theme='dark'] .dock__reciter { color: var(--primary-light); }
+
+/* تنظیمات */
+.set-h { margin: 18px 0 8px; font-size: .95rem; color: var(--primary-dark); }
+.set-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 6px 14px 12px; box-shadow: var(--shadow-1); }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.set-row:last-of-type { border-bottom: 0; }
+.set-row__l { font-weight: 700; font-size: .88rem; }
+.set-note { font-size: .78rem; margin-top: 8px; line-height: 1.8; display: flex; gap: 4px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--primary-light); border-radius: 12px; overflow: hidden; }
+.seg__b { min-height: 40px; padding: 0 12px; font: inherit; font-size: .82rem; background: transparent; color: var(--text); border: 0; cursor: pointer; }
+.seg__b + .seg__b { border-inline-start: 1px solid var(--primary-light); }
+.seg__b--on { background: var(--primary); color: #fff; font-weight: 700; }
+.set-list { list-style: none; display: flex; flex-direction: column; }
+.set-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.set-list__t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.set-list__t strong { font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-list__t small { font-size: .72rem; color: var(--text-muted); }
+.set-list__play, .set-list__x { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: pointer; background: #e6f4f6; color: var(--primary); }
+.set-list__x { background: #fde7e5; color: #b3261e; }
+.set-list__b { flex: none; min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--primary-light); background: transparent; color: var(--primary-dark); font: inherit; font-size: .74rem; cursor: pointer; }
+.set-danger { margin-top: 12px; color: #b3261e; border-color: #b3261e; }
+:root[data-theme='dark'] .set-list__play { background: #1d3a40; }
+:root[data-theme='dark'] .set-list__x { background: #3a1f1d; }
+
+/* پیام دارای دکمه (بازگردانی) */
+.toast--act { pointer-events: auto; }
+.toast__act { margin-inline-start: 8px; padding: 4px 12px; min-height: 32px; border-radius: 10px; border: 0; font: inherit; font-weight: 800; font-size: .82rem; cursor: pointer; background: var(--secondary); color: #1d1500; }
+
+/* لینک آرشیو مداحی */
+.archive-link { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #3b2a5e, #1d1537); }
+.archive-link span { font-weight: 800; font-size: .95rem; }
+.archive-link small { opacity: .8; font-size: .74rem; }
+.sentinel { text-align: center; color: var(--text-muted); padding: 16px; }
+
+/* کتابخانه: چهار کارت عمودی ۲×۲ */
+.book-grid--four { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.book-grid--four .book-card { aspect-ratio: 3 / 4; border-radius: 20px; }
+.book-grid--four .book-card__t { padding: 36px 12px 12px; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
+.book-grid--four .book-card__t strong { font-size: 1.02rem; }
+.book-grid--four .book-card__t small { font-size: .74rem; }
+.book-card--mafatih { box-shadow: 0 4px 14px rgba(0,131,143,.35); }
+.book-card--sahifa { box-shadow: 0 4px 14px rgba(40,100,180,.35); }
+.book-card--nahj { box-shadow: 0 4px 14px rgba(212,175,55,.4); }
+.book-card--quran { background: linear-gradient(160deg, #12684f, #0a3e2f); box-shadow: 0 4px 14px rgba(18,104,79,.45); }
+.book-card--quran img { object-fit: contain; padding: 18px 18px 64px; }
+
+/* پاپ نصب از بالا */
+.top-popup--install { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+.top-popup__txt { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.top-popup__txt strong { font-size: .88rem; }
+.top-popup__txt small { font-size: .72rem; opacity: .9; line-height: 1.6; }
+
+
+/* بدون زوم (تصمیم مالک): لمس دوبار/چندانگشتی؛ اسکرول و کلیک عادی می‌ماند */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+input, select, textarea { font-size: max(16px, 1em); } /* iOS هنگام فوکوس بزرگ‌نمایی نکند */
+.mini-player { max-width: 520px; } /* هم‌عرض نوار پایین (روی دسکتاپ بیرون‌زدگی نداشته باشد) */
+
+/* ===== کارت «آخرین درد و دل‌ها» (صفحهٔ اول) — پیشوند rm- ===== */
+.rm { margin: 12px 0 10px; padding: 12px 12px 8px; border-radius: 18px; border: 1px solid var(--gold); background: var(--surface); box-shadow: var(--shadow-1); }
+.rm--skel { min-height: 150px; background: var(--border); border-color: var(--border); box-shadow: none; }
+.rm__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.rm__head h3 { margin: 0; font-size: 1rem; color: var(--gold-ink); }
+.rm__all { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 12px; border-radius: 18px; background: var(--gold-soft); color: var(--gold-ink); font-weight: 800; font-size: .82rem; text-decoration: none; }
+.rm__list { list-style: none; margin: 0; padding: 0; }
+.rm__list > li + li { border-top: 1px dashed var(--border); }
+.rm__row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 2px; color: var(--text); text-decoration: none; }
+.rm__avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .9rem; background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--gold); }
+.rm__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.rm__name { font-size: .82rem; color: var(--gold-ink); }
+.rm__text { font-size: .92rem; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rm__text--clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rm__more { align-self: flex-end; color: var(--primary-dark); font-size: .78rem; font-weight: 800; }
+.msg--hl .msg__bubble { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+/* ===== یکپارچگی بصری (v0.10.8): همهٔ کارت‌های ابزار/درد و دل یک زبان دارند =====
+   سطح روشن + لبهٔ رنگیِ باریک + آیکن؛ رنگ فقط «نشانگر» است نه کل کارت. */
+.tool-card, .feel-card { --acc: var(--primary); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-inline-start: 5px solid var(--acc); box-shadow: var(--shadow-1); }
+.tool-card--estekhareh { --acc: #0e8a96; } .tool-card--hafez { --acc: #a9811f; } .tool-card--quran { --acc: #12684f; } .tool-card--live { --acc: #b3261e; }
+.feel-card { --acc: #b0436b; }
+.tool-card--estekhareh, .tool-card--hafez, .tool-card--quran, .tool-card--live { background: var(--surface); }
+.tool-card img, .tool-card__ph, .feel-card__ic { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: var(--acc); }
+.tool-card__t small, .feel-card__t small { opacity: 1; color: var(--text-muted); }
+.tool-card__t strong, .feel-card__t strong { color: var(--text); }
+.tool-card > svg:last-child, .feel-card > svg:last-child { color: var(--text-muted); }
+.wisdom--nahj, .wisdom--sahifa { background: linear-gradient(150deg, var(--primary-dark) 0%, #0b3a44 100%); }
+.hcard__img--gold { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
+:root[data-theme='dark'] .tool-card, :root[data-theme='dark'] .feel-card { background: var(--surface); }
+
+/* ===== درد و دل: تم زرد (نوار ثبت سریع + کارت صفحهٔ اول) — پیشوند mdock-/msgs- ===== */
+.feel-card { --acc: #c79a12; }
+.feel-card .feel-card__ic { background: var(--gold-soft); color: var(--gold-ink); }
+.msgs { padding-bottom: 150px; }
+.msgs__title { color: var(--gold-ink); }
+.mdock { position: fixed; z-index: 29; inset-inline: 12px; margin-inline: auto; max-width: 520px; bottom: calc(10px + 62px + 10px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 18px; border: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, #fff4c2, var(--gold-soft)); box-shadow: 0 -6px 24px rgba(138,109,11,.28); color: #4a3b05; }
+:root[data-theme='dark'] .mdock { background: linear-gradient(180deg, #3b3208, #2b2506); color: #f6e7a6; border-color: #a9811f; }
+.mdock__chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.mdock__chip { flex: none; max-width: 260px; min-height: 40px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--gold); background: rgba(255,255,255,.7); color: inherit; font: inherit; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+:root[data-theme='dark'] .mdock__chip { background: rgba(255,255,255,.08); }
+.mdock__chip:disabled { opacity: .5; }
+.mdock__row { display: flex; gap: 8px; align-items: center; }
+.mdock__row input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--gold); background: #fff; color: #2c2c2c; font: inherit; }
+.mdock__go { flex: none; width: 46px; height: 46px; border-radius: 14px; border: 0; background: var(--gold); color: #3b2f00; display: grid; place-items: center; cursor: pointer; }
+.mdock__go:disabled { opacity: .45; cursor: default; }
+.mdock__full { flex: none; min-height: 46px; padding: 0 10px; border: 0; background: transparent; color: var(--gold-ink); font: inherit; font-weight: 800; font-size: .78rem; text-decoration: underline; cursor: pointer; }
+:root[data-theme='dark'] .mdock__full { color: #f1d675; }
+.mdock__err { margin: 0; font-size: .8rem; color: #8a1c14; font-weight: 700; }

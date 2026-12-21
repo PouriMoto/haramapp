@@ -1,0 +1,16 @@
+# Cloudflare Worker حرم عشق. استقرار: cd worker && npx wrangler deploy   (راهنما: docs/SECURITY_SETUP.md)
+name = "haram-api"
+main = "src/index.mjs"
+compatibility_date = "2025-01-01"
+
+# فقط مقدارهای غیرمحرمانه اینجاست. رازها را با «npx wrangler secret put NAME» بگذارید، نه در این فایل.
+[vars]
+ALLOWED_ORIGINS = "https://haramapp.ir"        # چند مبدأ: با کاما (مثلاً https://haramapp.ir,https://pourimoto.github.io)
+GITHUB_REPO = "PouriMoto/haramapp.ir"
+ADMIN_EMAILS = ""                              # ایمیل‌های مجاز مدیر، با کاما (مثلاً you@gmail.com)
+ACCESS_TEAM_DOMAIN = ""                        # مثلاً myteam.cloudflareaccess.com (Zero Trust → Settings → Custom Pages)
+ACCESS_AUD = ""                                # «Application Audience (AUD) Tag» برنامهٔ Access
+APPS_SCRIPT_URL = ""                           # همان آدرس /exec (عمومی است)؛ یا با secret بگذارید
+
+# دامنهٔ سفارشی: Workers → haram-api → Settings → Domains & Routes → Add → Custom domain → api.haramapp.ir
+# Secretها (wrangler secret put): PROXY_KEY, ADMIN_TOKEN, GITHUB_PAT, IP_SALT, و (اختیاری) TURNSTILE_SECRET

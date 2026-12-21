@@ -1,4 +1,8 @@
-import { Fragment, useMemo } from 'react'
+import { Fragment, useEffect, useMemo } from 'react'
+import { useLocation, useOutletContext } from 'react-router-dom'
+import type { LayoutCtx } from '../../app/AppLayout'
+import { MessageDock } from './MessageDock'
+import { useTurnstile } from './useTurnstile'
 import { Banner } from '../../components/Banner'
 import { ListState } from '../../components/ListState'
 import { useInfiniteSentinel } from '../../components/useInfiniteSentinel'
@@ -20,11 +24,20 @@ export function MessagesPage() {
   const stats = useStats()
   const banners = useBanners('messages')
   const items = useMemo(() => q.data?.pages.flatMap((p) => p.items) ?? [], [q.data])
+  const { hash } = useLocation()
+  const { openMessage } = useOutletContext<LayoutCtx>()
+  const captcha = useTurnstile(false).enabled
+  // لینک از کارت صفحهٔ اول (#m-<id>): بعد از رسیدن داده، به همان پیام برو و برجسته‌اش کن
+  useEffect(() => {
+    if (!hash.startsWith('#m-') || items.length === 0) return
+    const el = document.getElementById(hash.slice(1))
+    el?.scrollIntoView({ block: 'center' })
+  }, [hash, items.length])
   const sentinel = useInfiniteSentinel(() => void q.fetchNextPage(), !!q.hasNextPage && !q.isFetchingNextPage && !q.isFetchNextPageError)
 
   return (
-    <section>
-      <h2 className="page-title">درد و دل‌ها</h2>
+    <section className="msgs">
+      <h2 className="page-title msgs__title">درد و دل‌ها</h2>
       {stats.data && stats.data.messages > 0 && (
         <p className="muted">{stats.data.messages.toLocaleString('fa-IR')} درد و دل با آقا در میان گذاشته شده است.</p>
       )}
@@ -35,7 +48,7 @@ export function MessagesPage() {
             const banner = (i + 1) % BANNER_EVERY === 0 ? pickBanner(banners, Math.floor(i / BANNER_EVERY)) : null
             return (
               <Fragment key={m.id}>
-                <li className="msg">
+                <li className={`msg${hash === `#m-${m.id}` ? ' msg--hl' : ''}`} id={`m-${m.id}`}>
                   <span className="msg__avatar" aria-hidden>{initialOf(m.name)}</span>
                   <div className="msg__body">
                     <p className="msg__name">{m.name || 'ناشناس'}</p>
@@ -57,6 +70,7 @@ export function MessagesPage() {
           </div>
         )}
       </ListState>
+      <MessageDock onOpenFull={openMessage} captcha={captcha} />
     </section>
   )
 }

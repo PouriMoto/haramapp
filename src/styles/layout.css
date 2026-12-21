@@ -104,3 +104,24 @@
 .fab:active {
   transform: translateX(-50%) scale(0.96);
 }
+
+/* ───── نشست ۱۰: نوار پایین شیشه‌ای شناور ───── */
+.bottom-nav {
+  position: fixed; z-index: 30;
+  bottom: calc(10px + env(safe-area-inset-bottom)); inset-inline: 12px; margin-inline: auto; max-width: 520px;
+  height: auto; min-height: 62px; padding: 6px;
+  display: flex; align-items: stretch; justify-content: space-around; gap: 2px;
+  border-radius: 16px; border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+.bottom-nav .nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; background: transparent; border-radius: 12px; color: var(--text-muted, var(--text)); opacity: 0.85;
+  font: inherit; font-size: 0.72rem; font-weight: 700; min-height: 48px; cursor: pointer; text-decoration: none;
+}
+.bottom-nav .nav-item.active { background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary-dark); opacity: 1; }
+:root[data-theme='dark'] .bottom-nav .nav-item.active { color: var(--primary-light, #4dd0e1); }
+.bottom-nav .nav-spacer, .bottom-nav .fab { display: none; }
+.app-main { padding-bottom: calc(var(--nav-h) + 36px + env(safe-area-inset-bottom)); }

@@ -44,3 +44,39 @@ describe('موتور مناسبت‌ها', () => {
     expect(sortContent(items, ['muharram']).map((i) => i.id)).toEqual(['c', 'b', 'a'])
   })
 })
+
+describe('مناسبت شمسی (هر سال تکرار می‌شود)', () => {
+  const def = { id: 'x', title: 'x', priority: 1, jalali: { fromMonth: 11, fromDay: 12, toMonth: 11, toDay: 22 } }
+  it('دهه فجر در چند سال متوالی فعال است و بیرون بازه نه', () => {
+    for (const y of [2026, 2027, 2028]) {
+      expect(isActive(def, new Date(`${y}-02-01T12:00:00`))).toBe(true) // ۱۲ بهمن
+      expect(isActive(def, new Date(`${y}-02-11T12:00:00`))).toBe(true) // ۲۲ بهمن
+      expect(isActive(def, new Date(`${y}-02-12T12:00:00`))).toBe(false)
+      expect(isActive(def, new Date(`${y}-01-30T12:00:00`))).toBe(false)
+    }
+  })
+  it('گذر از سال: اسفند تا فروردین', () => {
+    const d = { id: 'y', title: 'y', priority: 1, jalali: { fromMonth: 12, fromDay: 28, toMonth: 1, toDay: 2 } }
+    expect(isActive(d, new Date('2027-03-19T12:00:00'))).toBe(true)  // ۲۸ اسفند ۱۴۰۵
+    expect(isActive(d, new Date('2027-03-22T12:00:00'))).toBe(true)  // ۱ فروردین ۱۴۰۶
+    expect(isActive(d, new Date('2027-03-25T12:00:00'))).toBe(false)
+  })
+})
+
+import { isChaharshanbeSuri } from '../src/content/occasion'
+describe('چهارشنبه‌سوری و یلدا', () => {
+  it('۱۴۰۴: سه‌شنبه ۲۶ و چهارشنبه ۲۷ اسفند (۲۷–۲۸ اسفند میلادی ۲۰۲۶-۰۳-۱۷ و ۱۸)', () => {
+    expect(isChaharshanbeSuri(new Date(2026, 2, 17, 20))).toBe(true)
+    expect(isChaharshanbeSuri(new Date(2026, 2, 18, 9))).toBe(true)
+    expect(isChaharshanbeSuri(new Date(2026, 2, 11, 20))).toBe(false) // چهارشنبهٔ یک هفته قبل
+    expect(isChaharshanbeSuri(new Date(2026, 2, 19, 9))).toBe(false)
+  })
+  it('تعریف special و یلدا (۳۰ آذر تا ۱ دی)', () => {
+    const cs: OccasionDef = { id: 'cs', title: 'چ', special: 'chaharshanbe-suri', priority: 1 }
+    expect(isActive(cs, new Date(2026, 2, 17, 20))).toBe(true)
+    expect(isActive(cs, new Date(2026, 5, 1))).toBe(false)
+    const y: OccasionDef = { id: 'y', title: 'ی', jalali: { fromMonth: 9, fromDay: 30, toMonth: 10, toDay: 1 }, priority: 1 }
+    expect(isActive(y, new Date(2026, 11, 21, 12))).toBe(true) // ۳۰ آذر ۱۴۰۵
+    expect(isActive(y, new Date(2026, 11, 25, 12))).toBe(false)
+  })
+})

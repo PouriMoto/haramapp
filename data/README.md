@@ -109,6 +109,14 @@
 ### اشتراک‌گذاری
 دکمهٔ «اشتراک‌گذاری» در صفحهٔ هر کارت، پیامی می‌سازد: عنوان، سپس بانک/نام صاحب حساب/شمارهٔ کارت/شبا (برای کارت چندحسابه همهٔ حساب‌های دارای بانک)، و در پایان لینک همان صفحه.
 
+## ۳.۵) کتابخانه (`library/`) — مفاتیح، صحیفه، نهج‌البلاغه
+- ساختار: `library/books.json` (فهرست کتاب‌ها) + `library/<کتاب>/index.json` + `library/<کتاب>/items/<id>.md`. با `scripts/import-erfan.mjs` ساخته شده؛ دستی هم قابل ویرایش است.
+- هر آیتم: `{id,title,kind,number,group?,month?,occasions?[],audios?[]}`. `occasions` شناسهٔ مناسبت‌های `content.json` است.
+- **چند صوت:** `audios: [{ "id":"a1","label":"نام قاری یا بخش","src":"https://file.erfan.ir/…mp3","default":true }]` (لینک باید از `allowedHosts` باشد؛ پیش‌فرض اول). برای دعاهای `content.json` هم همین `audios` را می‌توانید بنویسید؛ `audio` قدیمی کار می‌کند و پیش‌فرض می‌شود.
+- **باب‌های مفاتیح:** `node scripts/fetch-erfan-toc.mjs` (روی کامپیوتر خودتان؛ صفحه‌های `erfan.ir/farsi/mafatih/index/1..11`) فایل `library/mafatih/toc.json` می‌سازد؛ بعد `node scripts/import-erfan.mjs --from <پوشهٔ erfan.ir>` فصل‌ها را در `index.json` می‌گذارد. اگر دانلود نشد: صفحه‌ها را ذخیره کنید (`index1.html`…) و `--html-dir <پوشه>` بدهید.
+- **ارجاع دعا به کتابخانه:** در `content.json` برای هر دعا `"libraryRef": "mafatih273"` بگذارید تا صوت‌های کتابخانه کنار صوت خودتان بیاید (متن شما می‌ماند؛ `"libraryText": true` = متن کتابخانه).
+- `npm run content:check` خطای فارسی می‌دهد (متن گم‌شده، لینک غیرمجاز، شناسهٔ تکراری).
+
 ## ۴) انتشار
 ```
 git add .
@@ -125,6 +133,12 @@ git push
 | `باید لینک https … باشد` | لینک با `https://` شروع نمی‌شود یا سایتش در `allowedHosts` نیست |
 | `دستهٔ ناشناخته` | نام دسته غلط است؛ فهرست مجاز در پیام آمده |
 
+## تنظیمات `data/site.json` (امنیت — اختیاری؛ راهنما: docs/SECURITY_SETUP.md)
+- `apiUrl`: آدرس Cloudflare Worker، دقیقاً مثل `https://api.haramapp.ir/api`. پر باشد، اپ همهٔ درخواست‌ها را از آن می‌فرستد.
+- `turnstileSiteKey`: کلید عمومی Turnstile (کپچا). فقط بعد از تنظیم `TURNSTILE_SECRET` در Worker.
+- `csp`: `true` ⇒ سیاست CSP در build (فقط بعد از آزمودن).
+- ⚠ هیچ رازی (کلید/توکن) در این فایل نگذارید.
+
 ## جمله‌های آمادهٔ درد و دل (`data/presets.json`)
 ```json
 { "presets": [ { "id": "salam", "text": "سلام آقا جان ❤️" } ] }
@@ -132,3 +146,21 @@ git push
 - ۴–۵ جمله، هر کدام یک جملهٔ کامل و صمیمی + ایموجی (سقف ۱۲۰ نویسه، حداکثر ۸ جمله). `id` انگلیسی کوچک/عدد/خط‌تیره.
 - کاربر با یک لمس می‌فرستد و **فوراً** منتشر می‌شود؛ متن آزاد همیشه منتظر تأیید مدیر می‌ماند.
 - ⚠ متن نهایی سمت سرور است: بعد از هر تغییر، همین فهرست را در `backend/apps-script/Code.gs` (متغیر `PRESETS`) هم یکسان کنید و Apps Script را «New version» دوباره deploy کنید. تست `tests/codegs.test.ts` اگر یکی نباشند قرمز می‌شود.
+
+
+## کارت‌های لینک صفحهٔ اصلی (`links`) و ابزارهای نشست ۱۰
+- در `data/content.json` آرایهٔ `links`: `{ "id", "title", "subtitle", "url", "icon": "quran|live|link" }`؛ فقط `https`. `url` خالی = نمایش داده نمی‌شود (برای پخش زندهٔ حرم، آدرس را اینجا بگذارید).
+- کاور کتاب‌ها: `data/library/covers/<book>.webp` و فیلد `cover` در `data/library/books.json`.
+- جداسازی حکمت‌های نهج: `node scripts/split-nahj-wisdom.mjs` (idempotent؛ منبع در `data/library/nahj/_source/`).
+- مناسبت سالانهٔ شمسی: فیلد `jalali: [{from:[ماه,روز], to:[ماه,روز]}]`.
+
+- `links[]` گسترش‌یافته: `image` (نام فایل در `data/links/`، webp)، `embed:true` (باز شدن داخل اپ در iframe، noindex)، `fallbackUrl` (منبع دوم).
+- `streams[]`: `{id,title,hls}` — لینک `.m3u8` با https؛ صفحهٔ /live.
+- `data/staging/madahi-candidates.json`: خروجی استخراج از music.db؛ هنوز وارد اپ نشده.
+
+---
+
+## همگام‌سازی (`npm run content:sync`)
+هر چه از استودیو یا دستی در `data/` بیفزایید یکسان دیده می‌شود: `npm run content:sync` (اصلاح امن + گزارش فارسی + ساخت)، `-- --check` (فقط گزارش/CI)، `-- --watch` (کنار `npm run dev`)، `-- --prune` (پاک‌کردن ردیف‌های یتیم meta مداحی).
+- `data/madahi/artists.json`: نگاشت «نام خام مداح ← نام فارسی» (در استودیو ← «مداحان» هم ویرایش می‌شود).
+- `data/madahi/meta.json`: برچسب هر مداحی (`a` مداح، `k` دسته، `t` عنوان، `h` پنهان).

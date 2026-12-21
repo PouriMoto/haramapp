@@ -50,3 +50,32 @@ export function activeBanners<T extends BannerLike>(banners: readonly T[], place
 export function pickBanner<T>(list: readonly T[], slot: number): T | null {
   return list.length === 0 ? null : list[((slot % list.length) + list.length) % list.length]
 }
+
+export interface CategoryGroup<T> { id: string; title: string; items: T[] }
+
+/**
+ * گروه‌بندی برای ردیف‌های افقی: هر دستهٔ دارای آیتم یک گروه.
+ * ترتیب: دسته‌های مناسبتِ فعال (boost) ← ترتیب دسته‌ها در content.json ← «سایر» آخر.
+ * آیتمِ چنددسته‌ای در هر دستهٔ خودش می‌آید؛ آیتم بی‌دسته در «سایر».
+ */
+export function groupByCategory<T extends Sortable>(
+  items: readonly T[],
+  categories: readonly { id: string; title: string; order: number }[],
+  boost: readonly string[] = [],
+): CategoryGroup<T>[] {
+  const known = new Set(categories.map((c) => c.id))
+  const groups = categories
+    .filter((c) => c.id !== 'other')
+    .map((c) => ({ id: c.id, title: c.title, order: c.order, items: items.filter((i) => i.categories.includes(c.id)) }))
+    .filter((g) => g.items.length > 0)
+    .sort((a, b) => Number(boost.includes(b.id)) - Number(boost.includes(a.id)) || a.order - b.order || a.id.localeCompare(b.id))
+  const rest = items.filter((i) => i.categories.length === 0 || !i.categories.some((c) => known.has(c)) || i.categories.includes('other'))
+  const other = categories.find((c) => c.id === 'other')
+  return [
+    ...groups.map(({ id, title, items: it }) => ({ id, title, items: it })),
+    ...(rest.length > 0 ? [{ id: 'other', title: other?.title ?? 'سایر', items: rest }] : []),
+  ]
+}
+
+/** حداکثر تعداد کارت در ردیف‌های افقی صفحهٔ اصلی و ردیف‌های دسته */
+export const RAIL_LIMIT = 12

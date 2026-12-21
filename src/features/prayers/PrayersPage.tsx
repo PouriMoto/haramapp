@@ -5,7 +5,6 @@ import { useCategoryParam } from '../../components/useCategoryParam'
 import { SearchBox } from '../../components/SearchBox'
 import { useCategories, usePrayers } from '../../content/hooks'
 import { categoryCounts, inCategory } from '../../content/selectors'
-import { prayerTrack } from '../../content/tracks'
 import { normalizeSearch } from '../../lib/text'
 import { PrayerRow } from './PrayerRow'
 
@@ -21,7 +20,6 @@ export function PrayersPage() {
     const needle = normalizeSearch(q)
     return inCategory(data ?? [], active)
       .filter((p) => !needle || normalizeSearch(p.title).includes(needle))
-      .map((p) => ({ prayer: p, track: prayerTrack(p) }))
   }, [data, q, active])
 
   return (
@@ -31,7 +29,7 @@ export function PrayersPage() {
       <SearchBox value={q} onChange={setQ} placeholder="جستجو در دعاها" />
       <ListState loading={isPending} error={isError} empty={rows.length === 0} emptyText={q ? 'موردی پیدا نشد.' : 'هنوز دعایی اضافه نشده است.'} onRetry={() => void refetch()}>
         <ul className="rows">
-          {rows.map((r) => <PrayerRow key={r.prayer.id} prayer={r.prayer} track={r.track} />)}
+          {rows.map((p) => <PrayerRow key={p.id} prayer={p} />)}
         </ul>
       </ListState>
     </section>

@@ -30,3 +30,12 @@ export async function downloadAudio(url: string, title: string): Promise<void> {
     toast('فایل در تب جدید باز شد؛ از منوی مرورگر «ذخیره» را بزنید', 'info', 4500)
   }
 }
+
+/** ذخیرهٔ یک Blob (از حافظهٔ برنامه) در گوشی/رایانه با نام خوانا */
+export function downloadBlob(blob: Blob, title: string, ext = 'mp3'): void {
+  const a = document.createElement('a')
+  const u = URL.createObjectURL(blob)
+  a.href = u; a.download = `${clean(title)}.${ext}`
+  document.body.appendChild(a); a.click(); a.remove()
+  setTimeout(() => URL.revokeObjectURL(u), 10_000)
+}

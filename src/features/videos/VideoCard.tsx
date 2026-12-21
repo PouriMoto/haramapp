@@ -4,6 +4,7 @@ import { resolveMedia } from '../../content/hooks'
 import type { VideoItem } from '../../content/types'
 import { useOnline } from '../../lib/online'
 import { FavButton } from '../favorites/FavButton'
+import { aparatEmbed } from './aparat'
 
 /** iframe آپارات فقط بعد از لمس بارگیری می‌شود (سبک بودن صفحه + بدون ردیابی پیش از تماشا). */
 export const VideoCard = memo(function VideoCard({ video }: { video: VideoItem }) {
@@ -14,8 +15,8 @@ export const VideoCard = memo(function VideoCard({ video }: { video: VideoItem }
       <div className="video__frame">
         {open ? (
           <iframe
-            src={`https://www.aparat.com/video/video/embed/videohash/${video.aparat}/vt/frame`}
-            title={video.title} allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+            src={aparatEmbed(video.aparat, true)}
+            title={video.title} allow="autoplay; fullscreen" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
           />
         ) : (
           <button type="button" className="video__poster" onClick={() => setOpen(true)} disabled={!online} aria-label={`پخش ویدیو ${video.title}`}
