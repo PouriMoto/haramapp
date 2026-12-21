@@ -9124,7 +9124,13 @@
     }
    ],
    "audioMode": "reciters",
-   "chapter": "c3"
+   "chapter": "c3",
+   "occasions": [
+    "reza-martyr",
+    "reza-birth",
+    "imam-hadi-birth",
+    "imam-hadi-death"
+   ]
   },
   {
    "id": "mafatih319",
