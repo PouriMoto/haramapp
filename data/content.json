@@ -10,11 +10,11 @@
   "categories": [
     {
       "id": "father-day",
-      "title": "روز پدر - ولادت حضرت علی (ع)"
+      "title": "ولادت حضرت علی (ع) - روز پدر"
     },
     {
       "id": "mother-day",
-      "title": "روز مادر",
+      "title": "ولادت حضرت فاطمه (س) - روز مادر",
       "order": 1
     },
     {
@@ -191,34 +191,29 @@
   "occasions": [
     {
       "id": "father-day",
-      "title": "روز پدر - ولادت حضرت علی (ع)",
+      "title": "ولادت حضرت علی (ع) - روز پدر",
       "enabled": true,
       "text": "پدر بار عالم را به دوش می کشد : کلیک کنید",
       "category": "father-day",
-      "ranges": [
-        {
-          "from": "2026-12-20",
-          "to": "2026-12-22"
-        }
-      ]
+      "hijri": {
+        "fromMonth": 7,
+        "fromDay": 10,
+        "toMonth": 7,
+        "toDay": 13
+      }
     },
     {
       "id": "mother-day",
-      "title": "روز مادر",
+      "title": "ولادت حضرت فاطمه (س) - روز مادر",
       "enabled": true,
       "priority": 10,
       "category": "mother-day",
       "hijri": {
         "fromMonth": 6,
-        "fromDay": 18,
-        "toDay": 20
+        "fromDay": 3,
+        "toDay": 18,
+        "toMonth": 6
       },
-      "ranges": [
-        {
-          "from": "2026-11-28",
-          "to": "2026-11-30"
-        }
-      ],
       "text": "مادر بهترین آفریده خداوند بر روی زمین است."
     },
     {
@@ -1251,7 +1246,7 @@
     },
     {
       "id": "haram-hosein",
-      "title": "پخش زندهٔ حرم امام حسین (ع)",
+      "title": "پخش زندهٔ حرم امام حسین (ع) و ابالفضل العباس (ع)",
       "hls": "https://stream.alkafeel.net/live/alkafeel/playlist.m3u8"
     },
     {
