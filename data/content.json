@@ -1105,13 +1105,40 @@
   ],
   "videos": [
     {
-      "title": "روز مادر",
-      "aparat": "krh2a91",
+      "title": "الا شاه مشهد | مرتضی یبرنژاد | پلان3",
+      "aparat": "xein6h7",
+      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEo1qyAvQvSUoNCivJqQvPaVWbY5VBDNbkdMDMWekdUw&s=10",
+      "categories": [
+        "imam-reza",
+        "zilqade"
+      ]
+    },
+    {
+      "title": "نماهنگ فوق زیبای (با احترام بابا سلام) - پویانفر - میلاد حضرت علی و روز پدر",
+      "featured": true,
+      "aparat": "z5795f3",
+      "categories": [
+        "father-day",
+        "imam-ali"
+      ],
+      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8gQRN5xy8_gdP3LZEdx8AzUi5QDj84PE1JANk8UFmq0xTbA4iRnXvbVw&s=10"
+    },
+    {
+      "title": "نماهنگ جدید روز مادر 1405 دلبر حیدر",
+      "aparat": "nzj5j5v",
       "categories": [
         "mother-day"
       ],
       "featured": true,
-      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7ooummARaUQ5_ra0-xBLcEHoZhFpJWdk9WOE4yvxT3w&s=10"
+      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQCX3Z2aCwshnQVlEnSX3pYLZc0bRWCUQXlN-dW7eLSA&s"
+    },
+    {
+      "title": "از جام شراب تا تشت طلا | استاد عالی | پلان3",
+      "aparat": "aqecy5p",
+      "categories": [
+        "imam-hadi"
+      ],
+      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdxrs97IF6jhy2rxhhVbRlJGtgDxh90D_qBtBu5qbdtA&s=10"
     },
     {
       "title": "روز مادر - مولودی - حاج حسین طاهری",
@@ -1131,11 +1158,13 @@
     },
     {
       "title": "صلوات خاصه امام رضا (ع)",
-      "aparat": "ckn3o4e",
-      "poster": "https://static.ahlolbait.com/files/ahlolbait/old/12/image/salavate-khaseh.jpg",
+      "aparat": "vohk34o",
+      "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc5zHEp7PEpaDh8_G2UyEeMqERgu4Y4RwKcdNa2aH0aw&s=10",
       "categories": [
-        "other"
-      ]
+        "imam-reza",
+        "zilqade"
+      ],
+      "pinned": true
     },
     {
       "title": "معجزه امام رضا صابر خراسانی",

@@ -17,6 +17,33 @@
    "files": [
     "data/library/mafatih/index.json"
    ]
+  },
+  {
+   "id": "mxwlzvtwky8v",
+   "t": "2026-12-21T01:41:09.959Z",
+   "kind": "local-save",
+   "title": "ذخیرهٔ محلی (GitHub در دسترس نبود): به‌روزرسانی محتوا از داشبورد",
+   "files": [
+    "data/content.json"
+   ]
+  },
+  {
+   "id": "mxwm0seh3v4m",
+   "t": "2026-12-21T01:41:50.127Z",
+   "kind": "local-save",
+   "title": "ذخیرهٔ محلی (GitHub در دسترس نبود): به‌روزرسانی محتوا از داشبورد",
+   "files": [
+    "data/content.json"
+   ]
+  },
+  {
+   "id": "mxwm3wk7sqgk",
+   "t": "2026-12-21T01:44:38.551Z",
+   "kind": "commit",
+   "title": "به‌روزرسانی محتوا از داشبورد",
+   "files": [
+    "data/content.json"
+   ]
   }
  ]
 }
